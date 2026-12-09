@@ -343,7 +343,7 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 
 <div id="modal"><div class="box"><div class="mh" id="mTitle"></div><div class="mb" id="mBody"></div>
   <div class="mf"><button class="btn ghost" id="mCancel">Anuluj</button><button class="btn pri" id="mOk">OK</button></div></div></div>
-<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.6.0</div>
+<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.6.1</div>
 <div class="lx">Ten program wymaga licencji. Wyślij poniższy <b>kod komputera</b> (nazwę komputera) do NAVRO. – otrzymasz klucz licencji.</div>
 <div class="lcode"><span id="licCode">…</span><button class="btn ghost" id="licCopy">Kopiuj</button></div>
 <label>Klucz licencji</label><textarea class="in" id="licKey" rows="3" placeholder="XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
@@ -665,6 +665,8 @@ function vtitleSvg(sh){
 
 /* ====================== SKALA / WIDOKI ====================== */
 function sc(id){return S.scenes[id];}
+const CROPMIN=-3; // kadr można rozszerzać poza obraz (o 300%) – poza obrazem jest pusto
+function cropDef(s){const f=s&&s.frame;return f?{l:f.l,t:f.t,r:f.r,b:f.b}:{l:0,t:0,r:0,b:0};}
 function mmpp(scene){return scene&&scene.mmPerPx?scene.mmPerPx*(scene.k||1):null;}
 function vpSize(v){
   const s=sc(v.scene); if(!s) return {w:50,h:50};
@@ -1042,7 +1044,7 @@ function render(){
         else if(h.add)o+=`<g data-h="${h.k}" style="cursor:copy"><circle cx="${h.x}" cy="${h.y}" r="${4.5/z}" fill="#fff" stroke="${SELC}" stroke-width="${1.2/z}" data-h="${h.k}"/><path d="M${h.x-2.2/z} ${h.y}H${h.x+2.2/z}M${h.x} ${h.y-2.2/z}V${h.y+2.2/z}" stroke="${SELC}" stroke-width="${1.2/z}" pointer-events="none"/></g>`;
         else o+=`<rect x="${h.x-5/z}" y="${h.y-5/z}" width="${10/z}" height="${10/z}" rx="${1.5/z}" fill="#fff" stroke="${SELC}" stroke-width="${1.6/z}" data-h="${h.k}" style="cursor:${h.k==='nw'||h.k==='se'?'nwse':h.k==='ne'||h.k==='sw'?'nesw':h.k==='bw'?'ew':'pointer'}-resize"/>`;});}}
   if(draft) o+=draftSvg();
-  if(pending&&tool==='place'){const s=sc(pending);if(s){const v={scene:pending,scale:bestScale(s,sh),wmm:Math.min(140,inner(sh).w*.6),crop:{l:0,t:0,r:0,b:0}};const zz=vpSize(v);
+  if(pending&&tool==='place'){const s=sc(pending);if(s){const v={scene:pending,scale:bestScale(s,sh),wmm:Math.min(140,inner(sh).w*.6),crop:cropDef(s)};const zz=vpSize(v);
     o+=`<rect x="${mouse.x-zz.w/2}" y="${mouse.y-zz.h/2}" width="${zz.w}" height="${zz.h}" fill="rgba(0,0,0,.05)" stroke="${SELC}" stroke-width="${1.5/z}" stroke-dasharray="${6/z} ${3/z}" pointer-events="none"/>`+
       `<text x="${mouse.x-zz.w/2}" y="${mouse.y-zz.h/2-3/z}" font-size="${12/z}" fill="${SELC}" font-family="${FONT}" pointer-events="none">${esc(s.name)}${v.scale?'  1:'+v.scale:''}</text>`;}}
   if(snapPt){const q=snapPt,r=5/z,st=`fill="none" stroke="#000" stroke-width="${1.8/z}"`;let mk;
@@ -1245,8 +1247,8 @@ function renderRight(){
       h+=row('Oznaczenie',`<select data-p="lstyle"><option value="none" ${ls==='none'?'selected':''}>brak</option><option value="circle" ${ls==='circle'?'selected':''}>znacznik w kółku (np. K2)</option><option value="under" ${ls==='under'?'selected':''}>podpis i skala pod widokiem</option></select>`);
       h+=row('Tekst oznaczenia',`<input class="in" data-p="labelText" placeholder="${esc(s?s.name:'')}" value="${esc(it.labelText||'')}">`);
       h+=`</div><div class="sec"><h3>Kadrowanie<small>lub przeciągnij uchwyty</small></h3><div class="grid4">`;
-      [['l','Lewo'],['r','Prawo'],['t','Góra'],['b','Dół']].forEach(([k,l])=>h+=`<div><label>${l} [%]</label><input class="in" type="number" min="0" max="90" data-crop="${k}" value="${Math.round(it.crop[k]*100)}"></div>`);
-      h+=`</div><button class="btn ghost" data-act="uncrop" style="margin-top:8px;width:100%">${ico('crop')} Pokaż cały widok</button></div>`;
+      [['l','Lewo'],['r','Prawo'],['t','Góra'],['b','Dół']].forEach(([k,l])=>h+=`<div><label>${l} [%]</label><input class="in" type="number" min="-300" max="90" data-crop="${k}" value="${Math.round(it.crop[k]*100)}"></div>`);
+      h+=`</div><button class="btn ghost" data-act="uncrop" style="margin-top:8px;width:100%">${ico('crop')} Kadr ze SketchUpa</button></div>`;
       h+=`<div class="sec"><h3>Skala</h3><div class="hint" style="margin-bottom:10px">${s&&s.mmPerPx?'Wyliczona z kamery sceny w SketchUpie. Jeśli wymiar się nie zgadza, skalibruj według znanej długości.':'Widok perspektywiczny lub obraz – bez skali. Skalibruj, jeśli chcesz wymiarować.'}</div>
         <button class="btn" data-act="cal" style="width:100%">${ico('cal')} Kalibruj według 2 punktów</button>${acts}</div>`;
     } else {
@@ -1345,7 +1347,7 @@ function renderRight(){
   el.querySelectorAll('[data-free]').forEach(i=>i.addEventListener('change',()=>{const t=sh.items.find(x=>x.id===sel);const s=sc(t.scene);
     if(i.checked){t.wmm=vpSize(t).w;t.scale=null;}else{t.warp=null;t.hmm=null;const z=vpSize(t);let best=SCALES[0],bd=1e9;SCALES.forEach(q=>{const d=Math.abs(s.pixelW*mmpp(s)/q-z.w);if(d<bd){bd=d;best=q;}});t.scale=best;}
     render();renderRight();push();}));
-  el.querySelectorAll('[data-crop]').forEach(i=>i.addEventListener('change',()=>{const t=sh.items.find(x=>x.id===sel);t.crop[i.dataset.crop]=Math.max(0,Math.min(.9,(+i.value||0)/100));render();push();}));
+  el.querySelectorAll('[data-crop]').forEach(i=>i.addEventListener('change',()=>{const t=sh.items.find(x=>x.id===sel);t.crop[i.dataset.crop]=Math.max(CROPMIN,Math.min(.9,(+i.value||0)/100));render();push();}));
   el.querySelectorAll('[data-s]').forEach(i=>{const k=i.dataset.s;
     const apply=()=>{sh[k]=i.type==='checkbox'?i.checked:i.value;render();};
     i.addEventListener('input',apply);i.addEventListener('change',()=>{apply();renderSheets();renderTabs();if(k==='size'||k==='orient')fitView();render();push();if(['vtitle','inToc'].includes(k))renderRight();});});
@@ -1380,7 +1382,7 @@ function act(a){
   else if(a==='up'){sh.items.push(sh.items.splice(idx,1)[0]);}
   else if(a==='down'){sh.items.unshift(sh.items.splice(idx,1)[0]);}
   else if(a==='dup'){const c=JSON.parse(JSON.stringify(it));c.id=nid();moveItem(c,JSON.parse(JSON.stringify(c)),8,8);sh.items.push(c);sel=c.id;}
-  else if(a==='uncrop'){it.crop={l:0,t:0,r:0,b:0};}
+  else if(a==='uncrop'){it.crop=cropDef(sc(it.scene));}
   else if(a==='ratio'){it.hmm=null;}
   else if(a==='edit'){startEdit(it,false);return;}
   else if(a==='cal'){setTool('cal');calVp=it.id;return;}
@@ -1770,7 +1772,7 @@ svg.addEventListener('pointerdown',ev=>{
     if(!BRUSH||ev.altKey){BRUSH=pickStyle(f);toast('Pobrano styl – klikaj elementy, aby go nadać');}
     else if(applyStyle(f,BRUSH)){push();renderRight();}
     renderTopts();render();return;}
-  if(tool==='place'){const s=sc(pending),v={t:'vp',id:nid(),scene:pending,x:0,y:0,scale:bestScale(s,sh),wmm:Math.min(140,inner(sh).w*.6),crop:{l:0,t:0,r:0,b:0},lstyle:'none',labelText:''};
+  if(tool==='place'){const s=sc(pending),v={t:'vp',id:nid(),scene:pending,x:0,y:0,scale:bestScale(s,sh),wmm:Math.min(140,inner(sh).w*.6),crop:cropDef(s),lstyle:'none',labelText:''};
     const z=vpSize(v);v.x=p.x-z.w/2;v.y=p.y-z.h/2;sh.items.push(v);sel=v.id;libOpen=null;setTool('sel');renderAll();push();return;}
   if(tool==='txt'){draft={k:'tbox',a:p};svg.setPointerCapture(ev.pointerId);renderTopts();return;}
   if(tool==='eraser'){erased=0;eraseAt(raw);drag={k:'erase'};svg.setPointerCapture(ev.pointerId);return;}
@@ -1854,10 +1856,10 @@ svg.addEventListener('pointermove',ev=>{
       it.wmm=z0.w*fx;it.hmm=(fx===fy&&!o.hmm)?null:nh;it.x=rx-c.l*nw;it.y=ry-c.t*nh;
       $('stTool').textContent=`Wymiar: ${Math.round(vw)} × ${Math.round(vh)} mm`;
     }else if(it.t==='vp'){const z=vpSize(it),c=it.crop;
-      if(h==='cl')c.l=Math.max(0,Math.min(.9-c.r,(p.x-it.x)/z.w));
-      if(h==='cr')c.r=Math.max(0,Math.min(.9-c.l,(it.x+z.w-p.x)/z.w));
-      if(h==='ct')c.t=Math.max(0,Math.min(.9-c.b,(p.y-it.y)/z.h));
-      if(h==='cb')c.b=Math.max(0,Math.min(.9-c.t,(it.y+z.h-p.y)/z.h));
+      if(h==='cl')c.l=Math.max(CROPMIN,Math.min(.9-c.r,(p.x-it.x)/z.w));
+      if(h==='cr')c.r=Math.max(CROPMIN,Math.min(.9-c.l,(it.x+z.w-p.x)/z.w));
+      if(h==='ct')c.t=Math.max(CROPMIN,Math.min(.9-c.b,(p.y-it.y)/z.h));
+      if(h==='cb')c.b=Math.max(CROPMIN,Math.min(.9-c.t,(it.y+z.h-p.y)/z.h));
     }else if(it.t==='legend'&&h==='lsz'){const o=drag.orig,B0=bbox(o),k=Math.max(0.25,Math.min(6,Math.max((p.x-o.x)/Math.max(B0.w,1),(p.y-o.y)/Math.max(B0.h,1))));it.size=+((o.size||2.6)*k).toFixed(2);$('stTool').textContent=`Legenda: tekst ${it.size} mm`;}
     else if((it.t==='shape'||it.t==='inst')&&h[0]==='v'){it.pts[+h.slice(1)]=[p.x,p.y];}
     else if(it.t==='lead'&&h[0]==='v'){it.pts[+h.slice(1)]=[p.x,p.y];const P=it.pts;it.x1=P[0][0];it.y1=P[0][1];it.x2=P[P.length-1][0];it.y2=P[P.length-1][1];}
@@ -1946,7 +1948,7 @@ svg.addEventListener('dragover',e=>{if(e.dataTransfer.types.includes('text/navro
 svg.addEventListener('drop',e=>{const id=e.dataTransfer.getData('text/navro-scene');if(!id)return;e.preventDefault();e.stopPropagation();$('drop').style.display='none';
   if(cur().kind==='mat'){const q=boardPartAt(toMM(e)),s0=sc(id);if(s0&&q&&(q.part==='photo'||q.part==='title')){cur().board.img=mediaFrom(s0.data);libOpen=null;renderAll();push();return;}}
   if(cur().kind==='cover'){const G=coverGeom(cur()),q=toMM(e),s0=sc(id);if(s0&&q.x>=G.x0&&q.x<=G.x1&&q.y>=G.y0&&q.y<=G.y1){setCoverData(cur(),s0.data);libOpen=null;return;}}
-  const p=toMM(e),sh=cur(),s=sc(id),v={t:'vp',id:nid(),scene:id,x:0,y:0,scale:bestScale(s,sh),wmm:Math.min(140,inner(sh).w*.6),crop:{l:0,t:0,r:0,b:0},lstyle:'none',labelText:''};
+  const p=toMM(e),sh=cur(),s=sc(id),v={t:'vp',id:nid(),scene:id,x:0,y:0,scale:bestScale(s,sh),wmm:Math.min(140,inner(sh).w*.6),crop:cropDef(s),lstyle:'none',labelText:''};
   const z=vpSize(v);v.x=p.x-z.w/2;v.y=p.y-z.h/2;sh.items.push(v);sel=v.id;libOpen=null;setTool('sel');renderAll();push();});
 
 /* menu kontekstowe */
@@ -1965,7 +1967,7 @@ svg.addEventListener('contextmenu',ev=>{
   sel=f?f.id:null;renderRight();render();
   const m=$('ctx');let h='';
   if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="dup">${ico('copy')}Duplikuj<kbd>Ctrl+D</kbd></button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button>`+
-    (f.t==='vp'?`<button data-c="uncrop">${ico('crop')}Pokaż cały widok</button><button data-c="cal">${ico('cal')}Kalibruj skalę</button>`:'')+`<hr><button data-c="del">${ico('trash')}Usuń<kbd>Del</kbd></button>`;}
+    (f.t==='vp'?`<button data-c="uncrop">${ico('crop')}Kadr ze SketchUpa</button><button data-c="cal">${ico('cal')}Kalibruj skalę</button>`:'')+`<hr><button data-c="del">${ico('trash')}Usuń<kbd>Del</kbd></button>`;}
   else h=`<button data-c="fit">${ico('fit')}Pokaż cały arkusz<kbd>F</kbd></button><button data-c="dim">${ico('dim')}Wymiar<kbd>D</kbd></button><button data-c="txt">${ico('txt')}Tekst<kbd>T</kbd></button><button data-c="fill">${ico('fill')}Wypełnienie<kbd>B</kbd></button>`;
   m.innerHTML=h;m.style.display='block';
   m.style.left=Math.min(ev.clientX,innerWidth-m.offsetWidth-6)+'px';m.style.top=Math.min(ev.clientY,innerHeight-m.offsetHeight-6)+'px';
@@ -2044,12 +2046,31 @@ function dataToUrl(d){const b=atob(d.split(',')[1]),u=new Uint8Array(b.length);f
 function ingestScene(o,markChanged){
   const old=S.scenes[o.id];
   const s={id:o.id,name:o.name,index:o.index,pixelW:o.pixelW,pixelH:o.pixelH,perspective:!!o.perspective,mmPerPx:o.mmPerPx||null,k:old&&old.k||1,
-    data:o.image,hash:hash(o.image),changed:false,camera:o.camera,fov:o.fov,snap:o.snap||null};
+    data:o.image,hash:hash(o.image),changed:false,camera:o.camera,fov:o.fov,snap:o.snap||null,frame:o.frame||null};
   if(old){URL.revokeObjectURL(old.url);
     if(markChanged&&old.hash!==s.hash)s.changed=true;
     if(old.mmPerPx&&o.mmPerPx&&Math.abs(old.mmPerPx-o.mmPerPx)/old.mmPerPx>1e-3)s.k=1;
     if(old.userCal&&!o.mmPerPx){s.mmPerPx=old.mmPerPx;s.userCal=true;}}
+  if(old)reframeViews(old,s);
   s.url=dataToUrl(o.image);s.materials=o.materials||(old&&old.materials)||null;S.scenes[o.id]=s;if(o.materials)shrinkMaterials(s);return s;
+}
+// Nowy obraz sceny może obejmować inny obszar niż stary (zapas wokół kadru ze SketchUpa).
+// Widoki już położone na arkuszach zostają w tym samym miejscu i z tym samym kadrem.
+function reframeViews(old,s){
+  const fo=old.frame||{l:0,t:0,r:0,b:0},fn=s.frame||{l:0,t:0,r:0,b:0};
+  const same=['l','t','r','b'].every(k=>Math.abs(fo[k]-fn[k])<1e-6);if(same)return;
+  const wo=1-fo.l-fo.r,ho=1-fo.t-fo.b,wn=1-fn.l-fn.r,hn=1-fn.t-fn.b;if(wo<=0||ho<=0||wn<=0||hn<=0)return;
+  S.sheets.forEach(sh=>sh.items.forEach(v=>{if(v.t!=='vp'||v.scene!==s.id||v.warp)return;
+    const z0=vpSize(v),c=v.crop||{l:0,t:0,r:0,b:0};
+    // widoczny prostokąt w ułamkach kadru ze SketchUpa (stary obraz)
+    const L=(c.l-fo.l)/wo,R=(c.r-fo.r)/wo,T=(c.t-fo.t)/ho,B=(c.b-fo.b)/ho;
+    const visX=v.x+c.l*z0.w,visY=v.y+c.t*z0.h,frameW=z0.w*wo,frameH=z0.h*ho;
+    let nw=frameW/wn,nh=frameH/hn; // nowy rozmiar całego obrazu na arkuszu (ta sama skala kadru)
+    const m=mmpp(s);
+    if(v.scale&&m){nw=s.pixelW*m/v.scale;nh=nw*s.pixelH/s.pixelW;}
+    else if(!v.scale){v.wmm=nw;if(v.hmm)v.hmm=nh;}
+    v.crop={l:fn.l+L*wn,r:fn.r+R*wn,t:fn.t+T*hn,b:fn.b+B*hn};
+    v.x=visX-v.crop.l*nw;v.y=visY-v.crop.t*nh;}));
 }
 function loadNdok(text,fname){
   let j;try{j=JSON.parse(text);}catch(e){return toast('Nie udało się odczytać pliku');}
@@ -2352,7 +2373,7 @@ const B32A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32enc(by){let bits=0,v=0,o='';for(const x of by){v=(v<<8)|x;bits+=8;while(bits>=5){o+=B32A[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)o+=B32A[(v<<(5-bits))&31];return o;}
 function b32dec(s){s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,v=0;const o=[];for(const ch of s){v=(v<<5)|B32A.indexOf(ch);bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;}}return new Uint8Array(o);}
 const grp=(s,n)=>s.match(new RegExp('.{1,'+n+'}','g')).join('-');
-const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.6.0';
+const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.6.1';
 let LIC=null,LIC_LOCK=false;
 async function machineCode(){if(NATIVE&&NATIVE.machineCode){try{const c=await NATIVE.machineCode();if(c)return c;}catch(e){}}
   let c=null;try{c=localStorage.getItem('navro-mc');}catch(e){}if(!c)c=(await idbGet('mc'))||null;

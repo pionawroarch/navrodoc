@@ -5,13 +5,15 @@ require 'fileutils'
 
 module Navro
   module Dokumentacja
-    VERSION  = '0.4.1'
+    VERSION  = '0.4.2'
     FORMAT   = 'navro-dok'
     DIR      = File.dirname(__FILE__)
     ICONS    = File.join(DIR, 'icons')
     MAX_EDGES = 200_000   # limit krawędzi na scenę (przyciąganie)
     MAX_RAYS  = 90_000    # limit testów zasłonięcia na scenę
     WAIT      = 0.35      # s – czas na pełne przełączenie sceny (styl, warstwy, kamera)
+    ZAPAS     = 1.6       # obraz sceny obejmuje 1,6× więcej niż kadr ze SketchUpa – w programie można kadrować szerzej
+    MAX_PX    = 12_000    # największa szerokość obrazu sceny [px]
 
     # ------------------------------------------------------------------
     # Okno wyboru scen
@@ -235,9 +237,31 @@ module Navro
         end
         view.refresh
         c = view.camera
+        # kadr szerszy niż scena: większa wysokość kamery równoległej / większy kąt perspektywy (ten sam środek i proporcje)
+        zapas = ZAPAS
+        stara_kamera = nil
+        begin
+          stara_kamera = [c.perspective?, c.perspective? ? c.fov : c.height]
+          if c.perspective?
+            nowy = 2.0 * Math.atan(Math.tan(c.fov.degrees / 2.0) * zapas).radians
+            if nowy > 150.0
+              nowy = 150.0
+              zapas = Math.tan(nowy.degrees / 2.0) / Math.tan(c.fov.degrees / 2.0)
+            end
+            c.fov = nowy
+          else
+            c.height = c.height * zapas
+          end
+          view.refresh
+        rescue StandardError => e
+          puts "navro. Dokumentacja (zapas kadru): #{e.message}"
+          zapas = 1.0
+          stara_kamera = nil
+        end
+        margines = ((1.0 - 1.0 / zapas) / 2.0).round(6)
         vpw = [view.vpwidth, 1].max
         vph = [view.vpheight, 1].max
-        img_w = job[:width]
+        img_w = [(job[:width] * zapas).round, MAX_PX].min
         img_h = (img_w * vph.to_f / vpw).round
         n = job[:done] + 1
         progress(job[:done] + 0.2, job[:total], "Scena #{n} z #{job[:total]}: #{page.name}", 'Zapisywanie obrazu…')
@@ -269,6 +293,7 @@ module Navro
             id: id, name: page.name, index: idx, description: page.description.to_s,
             style: (page.style ? page.style.name : nil),
             pixelW: img_w, pixelH: img_h, perspective: c.perspective?, mmPerPx: mm_per_px,
+            frame: { l: margines, t: margines, r: margines, b: margines },
             fov: (c.perspective? ? c.fov : nil),
             camera: {
               eye: c.eye.to_a.map { |v| (v.to_f * 25.4).round(2) },
@@ -281,6 +306,9 @@ module Navro
             image: 'data:image/png;base64,' + [data].pack('m0')
           }
           File.delete(file) rescue nil
+        end
+        if stara_kamera
+          stara_kamera[0] ? (c.fov = stara_kamera[1]) : (c.height = stara_kamera[1])
         end
       rescue StandardError => e
         puts "navro. Dokumentacja: #{e.message}"
