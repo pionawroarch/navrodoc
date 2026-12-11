@@ -7,6 +7,8 @@ contextBridge.exposeInMainWorld('navroNative', {
   clearAutosave: () => ipcRenderer.invoke('clear-autosave'),
   onCloseRequest: cb => ipcRenderer.on('close-request', () => cb()),
   machineCode: () => ipcRenderer.invoke('machine-code'),
+  takeOpenFiles: () => ipcRenderer.invoke('take-open-files'),
+  onOpenFiles: cb => ipcRenderer.on('open-files', () => cb()),
   confirmClose: () => ipcRenderer.send('close-ok'),
   pathOf: file => { try { return webUtils.getPathForFile(file) || null; } catch (e) { return null; } }
 });

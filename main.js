@@ -17,18 +17,19 @@ if (process.platform === 'win32') app.setAppUserModelId('eu.navro.dokumentacja')
 let win = null;
 const pending = [];
 const fileArg = argv => argv.slice(1).find(a => /\.(navrodok|ndok|navrokor)$/i.test(a) && fs.existsSync(a));
+{ const a0 = fileArg(process.argv); if (a0) pending.push(a0); }
 
+// pliki otwierane dwuklikiem: strona sama je pobiera (ipc), gdy jest gotowa – działa też dla dużych projektów z obrazami
 function openFile(p) {
   if (!p) return;
-  if (!win || win.webContents.isLoading()) { pending.push(p); return; }
-  const txt = fs.readFileSync(p, 'utf8'), name = path.basename(p);
-  const fn = /\.ndok$/i.test(p) ? 'loadNdok' : /\.navrokor$/i.test(p) ? 'importMarks' : 'loadProject';
-  const setPath = fn === 'loadProject' ? `;S.filePath=${JSON.stringify(p)};` : '';
-  win.webContents.executeJavaScript(`askUnsaved(()=>{${fn}(${JSON.stringify(txt)},${JSON.stringify(name)})${setPath}})`).catch(() => {});
-  if (win.isMinimized()) win.restore();
-  win.focus();
+  pending.push(p);
+  if (win && !win.webContents.isLoading()) win.webContents.send('open-files');
+  if (win) { if (win.isMinimized()) win.restore(); win.focus(); }
 }
-
+ipcMain.handle('take-open-files', () => pending.splice(0).map(p => {
+  try { return { path: p, name: path.basename(p), text: fs.readFileSync(p, 'utf8') }; }
+  catch (e) { return { path: p, name: path.basename(p), error: true }; }
+}));
 
 // ---- wtyczka SketchUp: instalacja/aktualizacja przy uruchomieniu (także dla wersji przenośnej i SketchUpa zainstalowanego później) ----
 function pluginSource() { const a = path.join(process.resourcesPath || '', 'sketchup'), b = path.join(__dirname, 'wtyczka-sketchup'); return fs.existsSync(path.join(a, 'navro_dokumentacja.rb')) ? a : b; }
@@ -71,7 +72,7 @@ else {
     win.loadFile(path.join(__dirname, 'app', 'index.html'));
     win.webContents.on('did-finish-load', () => {
       const inst = syncSketchupPlugin();
-      if (inst.length) win.webContents.executeJavaScript(`setTimeout(()=>toast(${JSON.stringify('Wtyczka SketchUp zainstalowana/zaktualizowana: ' + inst.join(', ') + ' – uruchom ponownie SketchUpa')},3000)`).catch(() => {}); const a = fileArg(process.argv); if (a) pending.push(a); pending.splice(0).forEach(openFile); });
+      if (inst.length) win.webContents.executeJavaScript(`setTimeout(()=>toast(${JSON.stringify('Wtyczka SketchUp zainstalowana/zaktualizowana: ' + inst.join(', ') + ' – uruchom ponownie SketchUpa')},3000)`).catch(() => {}); });
 
     // zamykanie: program pokazuje własne okno „Niezapisane zmiany” (Zapisz / Nie zapisuj / Anuluj)
     let allowClose = false;
