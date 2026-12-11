@@ -351,7 +351,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 
 <div id="modal"><div class="box"><div class="mh" id="mTitle"></div><div class="mb" id="mBody"></div>
   <div class="mf"><button class="btn ghost" id="mCancel">Anuluj</button><button class="btn pri" id="mOk">OK</button></div></div></div>
-<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.0</div>
+<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.1</div>
 <div class="lx">Ten program wymaga licencji. Wyślij poniższy <b>kod komputera</b> (nazwę komputera) do NAVRO. – otrzymasz klucz licencji.</div>
 <div class="lcode"><span id="licCode">…</span><button class="btn ghost" id="licCopy">Kopiuj</button></div>
 <label>Klucz licencji</label><textarea class="in" id="licKey" rows="3" placeholder="XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
@@ -2224,6 +2224,7 @@ function rotateMouse(ev){if(!ROT)return;const q=toMM(ev);if(Math.hypot(q.x-ROT.c
 function endRotate(ok){if(!ROT)return;if(!ok)ROT.its.forEach((it,i)=>rotateItem(it,ROT.orig[i],ROT.c,0));const changed=ok&&ROT.deg;ROT=null;const bx=$('rotBox');if(bx){const ri=$('rotIn');if(ri)ri.blur();bx.style.display='none';}
   if(changed){push();toast('Obrócono');}render();renderRight();}
 function mmToScreen(p){const pt=svg.createSVGPoint();pt.x=p.x;pt.y=p.y;const q=pt.matrixTransform(svg.getScreenCTM());return {x:q.x,y:q.y};}
+let CTXPT={x:0,y:0};
 function hideCtx(){$('ctx').style.display='none';}
 svg.addEventListener('contextmenu',ev=>{
   ev.preventDefault();const sh=cur();if(!sh)return;if(OPX||ROT)return;
@@ -2242,13 +2243,14 @@ svg.addEventListener('contextmenu',ev=>{
   const p=toMM(ev);let f=null;for(let i=sh.items.length-1;i>=0;i--){if(hit(sh.items[i],p,6/view.z)){f=sh.items[i];break;}}
   sel=f?f.id:null;renderRight();render();
   const m=$('ctx');let h='';
-  if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="dup">${ico('copy')}Duplikuj</button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button><hr><div class="csub"><button class="cs">${ico('refresh')}Odbicie<span class="car">▸</span></button><div class="csm"><button data-c="flipv">${ico('up')}Odbij w pionie</button><button data-c="fliph">${ico('right')}Odbij w poziomie</button><button data-c="opm">${ico('refresh')}Odbij względem linii…<kbd>Ctrl+M</kbd></button></div></div><button data-c="move">${ico('right')}Przesuń…<kbd>Ctrl+D</kbd></button><button data-c="rot">${ico('refresh')}Obróć…<kbd>Q</kbd></button>`+
+  if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="copy">${ico('copy')}Kopiuj<kbd>Ctrl+C</kbd></button><button data-c="paste">${ico('copy')}Wklej<kbd>Ctrl+V</kbd></button><button data-c="dup">${ico('copy')}Duplikuj</button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button><hr><div class="csub"><button class="cs">${ico('refresh')}Odbicie<span class="car">▸</span></button><div class="csm"><button data-c="flipv">${ico('up')}Odbij w pionie</button><button data-c="fliph">${ico('right')}Odbij w poziomie</button><button data-c="opm">${ico('refresh')}Odbij względem linii…<kbd>Ctrl+M</kbd></button></div></div><button data-c="move">${ico('right')}Przesuń…<kbd>Ctrl+D</kbd></button><button data-c="rot">${ico('refresh')}Obróć…<kbd>Q</kbd></button>`+
     (f.t==='vp'?`<button data-c="uncrop">${ico('crop')}Kadr ze SketchUpa</button><button data-c="cal">${ico('cal')}Kalibruj skalę</button>`:'')+`<hr><button data-c="del">${ico('trash')}Usuń<kbd>Del</kbd></button>`;}
-  else h=`<button data-c="fit">${ico('fit')}Pokaż cały arkusz<kbd>F</kbd></button><button data-c="dim">${ico('dim')}Wymiar<kbd>D</kbd></button><button data-c="txt">${ico('txt')}Tekst<kbd>T</kbd></button><button data-c="fill">${ico('fill')}Wypełnienie<kbd>B</kbd></button>`;
+  else h=`<button data-c="paste">${ico('copy')}Wklej tutaj<kbd>Ctrl+V</kbd></button><hr><button data-c="fit">${ico('fit')}Pokaż cały arkusz<kbd>F</kbd></button><button data-c="dim">${ico('dim')}Wymiar<kbd>D</kbd></button><button data-c="txt">${ico('txt')}Tekst<kbd>T</kbd></button><button data-c="fill">${ico('fill')}Wypełnienie<kbd>B</kbd></button>`;
   m.innerHTML=h;m.style.display='block';
   m.style.left=Math.min(ev.clientX,innerWidth-m.offsetWidth-6)+'px';m.style.top=Math.min(ev.clientY,innerHeight-m.offsetHeight-6)+'px';
-  const fT=f;m.querySelectorAll('button.cs').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open');});
+  CTXPT=p;const fT=f;m.querySelectorAll('button.cs').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open');});
   m.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{hideCtx();const c=b.dataset.c;
+    if(c==='copy'){copySel(opTargets(fT));return;}if(c==='paste'){pasteAt(CTXPT);return;}
     if(c==='flipv'||c==='fliph'){flipItems(opTargets(fT),c==='flipv'?'v':'h');return;}
     if(c==='move'||c==='opm'){sel=fT.id;if(!MSEL.includes(fT.id))MSEL=[];startOp(c==='move'?'move':'mir',false);return;}
     if(c==='rot'){mouse=(()=>{const B=unionBox(opTargets(fT));return {x:B.x+B.w,y:B.y+B.h/2};})();if(!MSEL.includes(fT.id)){sel=fT.id;}startRotate();return;}
@@ -2272,7 +2274,7 @@ window.addEventListener('keydown',ev=>{
   if(tg==='INPUT'||tg==='TEXTAREA'||tg==='SELECT'||$('modal').style.display==='flex'||editing)return;
   if(ev.key==='PageUp'){ev.preventDefault();goSheet(S.cur-1);return;}
   if(ev.key==='PageDown'){ev.preventDefault();goSheet(S.cur+1);return;}
-  if(ctrl&&k==='c'){const sh=cur(),ids=MSEL.length?MSEL:(sel?[sel]:[]);if(ids.length){CLIP=sh.items.filter(i=>ids.includes(i.id)).map(i=>JSON.parse(JSON.stringify(i)));CLIPN=0;CLIPSRC=sh.id;try{localStorage.setItem('navro-clip',JSON.stringify(CLIP));}catch(e){}toast('Skopiowano: '+CLIP.length+' – przejdź na inny arkusz i wciśnij Ctrl+V');ev.preventDefault();}return;}
+  if(ctrl&&k==='c'){if(copySel())ev.preventDefault();return;}
   if(ctrl&&k==='v'&&!editing){PASTEWAIT=setTimeout(()=>{PASTEWAIT=null;pasteClip();},150);return;} // gdy przeglądarka nie wyśle zdarzenia „wklej”
   if(OPX&&ev.key==='Escape'){opCancel();return;}
   if(ev.key.startsWith('Arrow')&&!ctrl&&(OPX||draft||(drag&&['move','gmove','handle','edge','gscale'].includes(drag.k)))){ev.preventDefault();const ax=ev.key==='ArrowLeft'||ev.key==='ArrowRight'?'x':'y';AXL=AXL===ax?null:ax;if(drag&&!AXL)drag.axis=null;
@@ -2641,13 +2643,25 @@ function coverDrop(e){const sh=cur();if(!sh||sh.kind!=='cover')return false;cons
   const u=droppedUrl(dt);if(u){urlToFile(u).then(ff=>{if(ff)setCoverImage(sh,ff);else toast('Przeglądarka nie pozwoliła pobrać tego obrazu – zapisz go na dysku i przeciągnij plik');});return true;}
   if(dt&&dt.files&&dt.files.length){toast('To nie jest obraz: '+dt.files[0].name);return true;}
   toast('Nie rozpoznano upuszczonego obrazu ('+[...(dt?dt.types:[])].join(', ')+')');return true;}
-let CLIP=null,CLIPN=0,CLIPSRC=null,PASTEWAIT=null;
+let CLIP=null,CLIPN=0,CLIPSRC=null,PASTEWAIT=null,CLIPMARK='',CLIPPREF=false;
+/* kopiowanie elementów: do schowka programu + znacznik w schowku systemu (żeby stary zrzut ekranu w schowku nie wklejał się zamiast elementów) */
+function copySel(list){const sh=cur();const its=list||opTargets(null);if(!its.length)return false;
+  CLIP=its.map(i=>JSON.parse(JSON.stringify(i)));CLIPN=0;CLIPSRC=sh.id;CLIPMARK='navro-dok-elementy:'+Date.now();CLIPPREF=true;
+  try{localStorage.setItem('navro-clip',JSON.stringify(CLIP));localStorage.setItem('navro-clip-mark',CLIPMARK);}catch(e){}
+  try{navigator.clipboard.writeText(CLIPMARK).then(()=>{CLIPPREF=false;},()=>{});}catch(e){}
+  toast('Skopiowano: '+CLIP.length+' – wklej Ctrl+V (także na innym arkuszu)');return true;}
+function pasteAt(pt){if(!CLIP||!CLIP.length){try{CLIP=JSON.parse(localStorage.getItem('navro-clip')||'null');}catch(e){}}if(!CLIP||!CLIP.length)return toast('Schowek jest pusty – najpierw skopiuj element');
+  const B=unionBox(CLIP),dx=pt.x-(B.x+B.w/2),dy=pt.y-(B.y+B.h/2);const sh=cur(),gm={};
+  const its=CLIP.map(o=>{const q=JSON.parse(JSON.stringify(o));q.id=nid();if(q.grp)q.grp=gm[o.grp]=gm[o.grp]||('g'+nid());moveItem(q,JSON.parse(JSON.stringify(q)),dx,dy);sh.items.push(q);return q;});
+  if(its.length>1){MSEL=its.map(i=>i.id);sel=null;}else{MSEL=[];sel=its[0].id;}setTool('sel');renderAll();push();toast('Wklejono: '+its.length);}
 function pasteClip(){if(!CLIP||!CLIP.length){try{CLIP=JSON.parse(localStorage.getItem('navro-clip')||'null');}catch(e){}}if(!CLIP||!CLIP.length)return false;
   const same=cur().id===CLIPSRC;if(same)CLIPN++;pasteItems(CLIP,same?5*CLIPN:0);return true;}
 function pasteItems(list,off){const sh=cur(),gm={};const its=list.map(o=>{if(o.grp){gm[o.grp]=gm[o.grp]||('g'+nid());}const q=JSON.parse(JSON.stringify(o));q.id=nid();if(q.grp)q.grp=gm[o.grp];moveItem(q,JSON.parse(JSON.stringify(q)),off,off);sh.items.push(q);return q;});
   if(its.length>1){MSEL=its.map(i=>i.id);sel=null;}else{MSEL=[];sel=its[0].id;}setTool('sel');renderAll();push();toast('Wklejono: '+its.length);}
 window.addEventListener('paste',e=>{const t=e.target.tagName;if(t==='INPUT'||t==='TEXTAREA')return;const f=droppedImage(e.clipboardData);
   if(PASTEWAIT){clearTimeout(PASTEWAIT);PASTEWAIT=null;}
+  const txt=(e.clipboardData&&e.clipboardData.getData('text/plain'))||'';
+  if(!editing&&(txt.startsWith('navro-dok-elementy:')||(f&&CLIPPREF&&CLIP&&CLIP.length))){if(pasteClip())e.preventDefault();return;}
   if(!f&&!editing){if(pasteClip())e.preventDefault();return;}
   if(!f)return;e.preventDefault();const sh=cur();
   if(sh&&sh.kind==='cover')setCoverImage(sh,f);else addImages([new File([f],'wklejony obraz.png',{type:f.type})]);});
@@ -2680,7 +2694,7 @@ const B32A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32enc(by){let bits=0,v=0,o='';for(const x of by){v=(v<<8)|x;bits+=8;while(bits>=5){o+=B32A[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)o+=B32A[(v<<(5-bits))&31];return o;}
 function b32dec(s){s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,v=0;const o=[];for(const ch of s){v=(v<<5)|B32A.indexOf(ch);bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;}}return new Uint8Array(o);}
 const grp=(s,n)=>s.match(new RegExp('.{1,'+n+'}','g')).join('-');
-const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.0';
+const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.1';
 let LIC=null,LIC_LOCK=false;
 async function machineCode(){if(NATIVE&&NATIVE.machineCode){try{const c=await NATIVE.machineCode();if(c)return c;}catch(e){}}
   let c=null;try{c=localStorage.getItem('navro-mc');}catch(e){}if(!c)c=(await idbGet('mc'))||null;
