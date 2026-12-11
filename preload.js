@@ -3,6 +3,7 @@ const { contextBridge, ipcRenderer, webUtils } = require('electron');
 contextBridge.exposeInMainWorld('navroNative', {
   saveProject: (data, path, name) => ipcRenderer.invoke('save-project', { data, path, name }),
   autosave: rec => ipcRenderer.invoke('autosave', rec),
+  autosave2: (meta, data) => ipcRenderer.invoke('autosave2', meta, data),
   readAutosave: () => ipcRenderer.invoke('read-autosave'),
   clearAutosave: () => ipcRenderer.invoke('clear-autosave'),
   onCloseRequest: cb => ipcRenderer.on('close-request', () => cb()),

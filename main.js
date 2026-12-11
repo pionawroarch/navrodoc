@@ -101,15 +101,28 @@ else {
     let backup = null;
     if (fs.existsSync(p)) {
       backup = p.replace(/\.navrodok$/i, '') + ' – kopia zapasowa.navrodok';
-      try { fs.copyFileSync(p, backup); } catch (err) { backup = null; }
+      try { await fs.promises.copyFile(p, backup); } catch (err) { backup = null; }
     }
     const tmp = p + '.zapis';
-    fs.writeFileSync(tmp, data, 'utf8'); fs.renameSync(tmp, p); // zapis przez plik tymczasowy – przerwany zapis nie psuje dokumentu
+    await fs.promises.writeFile(tmp, data, 'utf8'); await fs.promises.rename(tmp, p); // zapis przez plik tymczasowy – przerwany zapis nie psuje dokumentu
     return { path: p, backup: backup ? path.basename(backup) : null };
   });
   // ---- autozapis (na wypadek awarii) w folderze danych programu ----
   const autoFile = () => path.join(app.getPath('userData'), 'autozapis.json');
   ipcMain.handle('autosave', (e, rec) => { const t = autoFile() + '.tmp'; fs.writeFileSync(t, rec, 'utf8'); fs.renameSync(t, autoFile()); return true; });
-  ipcMain.handle('read-autosave', () => { try { return fs.readFileSync(autoFile(), 'utf8'); } catch (err) { return null; } });
-  ipcMain.handle('clear-autosave', () => { try { fs.unlinkSync(autoFile()); } catch (err) {} return true; });
+  // autozapis w tle (asynchronicznie, bez blokowania okna): metadane + dane projektu w osobnych plikach
+  const autoMeta = () => autoFile() + '.meta', autoData = () => autoFile() + '.data';
+  let autoChain = Promise.resolve();
+  ipcMain.handle('autosave2', (e, meta, data) => (autoChain = autoChain.then(async () => {
+    const fp = fs.promises;
+    await fp.writeFile(autoData() + '.tmp', data, 'utf8'); await fp.rename(autoData() + '.tmp', autoData());
+    await fp.writeFile(autoMeta(), JSON.stringify(meta), 'utf8');
+    try { await fp.unlink(autoFile()); } catch (err) {}
+    return true;
+  }).catch(() => false)));
+  ipcMain.handle('read-autosave', () => {
+    try { const meta = JSON.parse(fs.readFileSync(autoMeta(), 'utf8')); meta.data = fs.readFileSync(autoData(), 'utf8'); return meta; } catch (err) {}
+    try { return fs.readFileSync(autoFile(), 'utf8'); } catch (err) { return null; }
+  });
+  ipcMain.handle('clear-autosave', () => (autoChain = autoChain.then(() => { for (const f of [autoFile(), autoMeta(), autoData()]) { try { fs.unlinkSync(f); } catch (err) {} } return true; })));
 }

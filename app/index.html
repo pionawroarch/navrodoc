@@ -131,8 +131,8 @@ svg.i{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke
 .sheet input{height:26px}
 
 /* --- narzędzia --- */
-.tools{position:absolute;left:12px;top:12px;display:flex;flex-direction:column;gap:2px;z-index:3;background:rgba(21,21,21,.97);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
-.tools{max-height:calc(100% - 24px);overflow-y:auto;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}
+.tools{position:absolute;left:30px;top:30px;display:flex;flex-direction:column;gap:2px;z-index:3;background:rgba(21,21,21,.97);border:1px solid var(--line2);border-radius:10px;padding:5px;box-shadow:0 6px 20px rgba(0,0,0,.45)}
+.tools{max-height:calc(100% - 42px);overflow-y:auto;scrollbar-width:none}.tools::-webkit-scrollbar{display:none}
 .tools .sp{height:1px;background:var(--line2);margin:3px 4px}
 .scene{position:relative}.scdel{position:absolute;right:6px;top:6px;width:26px;height:26px;border-radius:6px;border:1px solid var(--line2);background:var(--panel);color:var(--t2);display:none;place-items:center;padding:0;cursor:pointer}.scdel svg{width:14px;height:14px}.scene:hover .scdel{display:grid}.scdel:hover{background:#fff;color:#000}
 .tlist{display:flex;flex-direction:column;gap:4px}.tl{display:flex;align-items:center;gap:8px;padding:4px 6px;border:1px solid var(--line);border-radius:8px}.tsw{width:26px;height:26px;border-radius:5px;flex:none;border:1px solid var(--line2)}.tln{flex:1;min-width:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.tl .ib{width:22px;height:22px;font-size:10px}
@@ -154,7 +154,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 .tools button svg{width:20px;height:20px}
 .tools button:hover{background:var(--surf2);color:var(--t)}
 .tools button.on{background:#f2f2f2;color:#111}
-#topts{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:4;background:rgba(21,21,21,.98);border:1px solid var(--line2);border-radius:10px;padding:6px 8px;display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap;max-width:calc(100% - 140px);overflow-x:auto}
+#topts{position:absolute;left:50%;top:28px;transform:translateX(-50%);z-index:4;background:rgba(21,21,21,.98);border:1px solid var(--line2);border-radius:10px;padding:6px 8px;display:none;align-items:center;gap:8px;box-shadow:0 8px 24px rgba(0,0,0,.5);white-space:nowrap;max-width:calc(100% - 140px);overflow-x:auto}
 #topts .hint2{color:var(--t2);font-size:12.5px;padding:0 4px}
 #topts .hint2 b{color:#fff;font-weight:600}
 #topts .vs{width:1px;height:24px;background:var(--line2)}
@@ -351,7 +351,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 
 <div id="modal"><div class="box"><div class="mh" id="mTitle"></div><div class="mb" id="mBody"></div>
   <div class="mf"><button class="btn ghost" id="mCancel">Anuluj</button><button class="btn pri" id="mOk">OK</button></div></div></div>
-<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.7.2</div>
+<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.0</div>
 <div class="lx">Ten program wymaga licencji. Wyślij poniższy <b>kod komputera</b> (nazwę komputera) do NAVRO. – otrzymasz klucz licencji.</div>
 <div class="lcode"><span id="licCode">…</span><button class="btn ghost" id="licCopy">Kopiuj</button></div>
 <label>Klucz licencji</label><textarea class="in" id="licKey" rows="3" placeholder="XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
@@ -361,7 +361,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 <div id="pop"></div>
 <div id="cpk"></div>
 <div id="ctx"></div>
-<div id="keys"><div class="kbd"><kbd>V</kbd>zaznaczanie<kbd>D</kbd>wymiar (Alt – równoległy)<kbd>W</kbd>wymiarowanie ciągiem<kbd>T</kbd>tekst (przeciągnij – pole tekstu)<kbd>L</kbd>etykieta<kbd>N</kbd>linia<kbd>P</kbd>polilinia<kbd>B</kbd>wypełnienie / kształt<kbd>I</kbd>pipeta i nadawanie stylu<kbd>E</kbd>gumka<kbd>C</kbd>kalibracja<kbd>F</kbd>cały arkusz<kbd>PgUp / PgDn</kbd>poprzedni / następny arkusz<kbd>Ctrl+Z / Y</kbd>cofnij / ponów<kbd>Ctrl+D</kbd>duplikuj<kbd>Del</kbd>usuń<kbd>Shift</kbd>kąty proste<kbd>Spacja</kbd>przesuwanie widoku<kbd>Enter</kbd>zakończ polilinię, ciąg, etykietę<kbd>Esc</kbd>przerwij</div></div>
+<div id="keys"><div class="kbd"><kbd>V</kbd>zaznaczanie<kbd>D</kbd>wymiar (Alt – równoległy)<kbd>W</kbd>wymiarowanie ciągiem<kbd>T</kbd>tekst (przeciągnij – pole tekstu)<kbd>L</kbd>etykieta<kbd>N</kbd>linia<kbd>P</kbd>polilinia<kbd>B</kbd>wypełnienie / kształt<kbd>I</kbd>pipeta i nadawanie stylu<kbd>E</kbd>gumka<kbd>C</kbd>kalibracja<kbd>F</kbd>cały arkusz<kbd>PgUp / PgDn</kbd>poprzedni / następny arkusz<kbd>Ctrl+Z / Y</kbd>cofnij / ponów<kbd>Ctrl+D</kbd>przesuń<kbd>Ctrl+E</kbd>obróć<kbd>Ctrl+M</kbd>odbij<kbd>Ctrl+Shift+D / E / M</kbd>kopiuj z przesunięciem / obrotem / odbiciem<kbd>Q</kbd>szybki obrót<kbd>← → ↑ ↓</kbd>blokada osi podczas przesuwania / rysowania<kbd>Del</kbd>usuń<kbd>Shift</kbd>kąty proste<kbd>Spacja</kbd>przesuwanie widoku<kbd>Enter</kbd>zakończ polilinię, ciąg, etykietę<kbd>Esc</kbd>przerwij</div></div>
 <div id="tip"></div>
 <div id="toast"></div>
 <div id="printRoot"></div>
@@ -442,6 +442,7 @@ const S={scenes:{},sheets:[],cur:0,unit:'cm',lastFile:null,model:'',tb:defaultTB
 const TS={inst:{sym:'lp',rot:0,size:2,label:''},dimDir:'auto',dimSize:2.5,line:{pen:0.25,color:'#000000',dash:'solid'},
   fill:{kind:'poly',fill:'#d9d9d9',stroke:null,pen:0.25,op:100,hatch:'none',hatchColor:'#1b1b1a',hatchScale:1,rad:0,dash:''},lead:{elbow:true,size:4},txt:{font:'Poppins',size:4,color:'#000000'}};
 let RECENT=[];try{RECENT=JSON.parse(localStorage.getItem('navro-dok-recent')||'[]');}catch(e){}
+let OPX=null,AXL=null; // operacja Ctrl+D/E/M w toku; blokada osi strzałkami ('x' | 'y')
 let sel=null, tool='sel', pending=null, view={cx:0,cy:0,z:2}, drag=null, mouse={x:0,y:0}, snapPt=null, space=false;
 let AF=1; // napisy i wymiary: stały rozmiar na ekranie (tylko w podglądzie), wydruk = mm
 let NOTESH=0,NOTESBOX=null, MARKS_ON=true, selMark=null;
@@ -1047,15 +1048,51 @@ function vpMapper(it){
   const z=vpSize(it),r=vpRect(it),kx=z.w/pw,ky=z.h/ph;
   return (x,y)=>{const X=it.x+x*kx,Y=it.y+y*ky;if(X<r.x-1e-3||X>r.x+r.w+1e-3||Y<r.y-1e-3||Y>r.y+r.h+1e-3)return null;return {x:X,y:Y};};
 }
+/* przyciąganie pokazywane samym kursorem: strzałka / krzyżyk ze znaczkiem rodzaju punktu */
+/* linijki u góry i po lewej (mm arkusza); z nich wyciąga się linie pomocnicze */
+let RULSIG='';
+function drawRulers(){const T=document.getElementById('rulT'),L=document.getElementById('rulL');if(!T||!L)return;const z=view.z,w=W(),h=H(),sig=[view.cx,view.cy,z,w,h].join();if(sig===RULSIG)return;RULSIG=sig;
+  const x0=view.cx-w/2/z,y0=view.cy-h/2/z,dpr=window.devicePixelRatio||1,steps=[1,2,5,10,20,50,100,200,500];let st=steps.find(s=>s*z>=7)||1000;const big=steps.find(s=>s*z>=60)||1000;
+  [[T,w,'x',x0],[L,h,'y',y0]].forEach(([cv,len,ax,o0])=>{const R=18;cv.width=(ax==='x'?len:R)*dpr;cv.height=(ax==='x'?R:len)*dpr;cv.style.width=(ax==='x'?len:R)+'px';cv.style.height=(ax==='x'?R:len)+'px';
+    const g=cv.getContext('2d');g.setTransform(dpr,0,0,dpr,0,0);g.fillStyle='#181818';g.fillRect(0,0,ax==='x'?len:R,ax==='x'?R:len);g.strokeStyle='#6a6a6a';g.fillStyle='#9a9a9a';g.font='9px Segoe UI,Arial';g.lineWidth=1;g.beginPath();
+    for(let v=Math.floor(o0/st)*st;v<=o0+len/z;v+=st){const s=Math.round((v-o0)*z)+.5,isB=Math.abs(v/big-Math.round(v/big))<1e-6,tl=isB?R:(Math.abs(v/(st*5)-Math.round(v/(st*5)))<1e-6?8:4);
+      if(ax==='x'){g.moveTo(s,R);g.lineTo(s,R-tl);if(isB)g.fillText(String(Math.round(v)),s+2,9);}else{g.moveTo(R,s);g.lineTo(R-tl,s);if(isB){g.save();g.translate(9,s+2);g.rotate(-Math.PI/2);g.fillText(String(Math.round(v)),-g.measureText(String(Math.round(v))).width-2,0);g.restore();}}}
+    g.stroke();g.strokeStyle='#333';g.beginPath();if(ax==='x'){g.moveTo(0,R-.5);g.lineTo(len,R-.5);}else{g.moveTo(R-.5,0);g.lineTo(R-.5,len);}g.stroke();});}
+const CURC={};let CURSNAP=null;
+function snapCurUrl(kind,arrow){const key=kind+(arrow?1:0);if(CURC[key])return CURC[key];
+  const cx=arrow?23:16,cy=arrow?23:16,r=4.2,st='fill="none" stroke-linejoin="round"';let g;
+  if(kind==='mid')g=`<polygon points="${cx},${cy-r*1.2} ${cx+r*1.1},${cy+r*.8} ${cx-r*1.1},${cy+r*.8}" ${st}/>`;
+  else if(kind==='edge')g=`<path d="M${cx-r} ${cy-r}L${cx+r} ${cy+r}M${cx+r} ${cy-r}L${cx-r} ${cy+r}" ${st}/>`;
+  else if(kind==='sec')g=`<polygon points="${cx},${cy-r*1.3} ${cx+r*1.3},${cy} ${cx},${cy+r*1.3} ${cx-r*1.3},${cy}" ${st}/>`;
+  else if(kind==='guide')g=`<path d="M${cx-r-1} ${cy}H${cx+r+1}M${cx} ${cy-r-1}V${cy+r+1}" ${st}/>`;
+  else g=`<rect x="${cx-r}" y="${cy-r}" width="${2*r}" height="${2*r}" ${st}/>`;
+  const base=arrow?'<path d="M1.5 1.5V19l4.6-4.4 3.3 7 2.6-1.2-3.2-6.8h6.5z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/>':'<path d="M16 2v9M16 21v9M2 16h9M21 16h9" stroke="#fff" stroke-width="3.2"/><path d="M16 2v9M16 21v9M2 16h9M21 16h9" stroke="#000" stroke-width="1.3"/>';
+  const svgs=`<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">${base}<g stroke="#fff" stroke-width="3.6">${g}</g><g stroke="#ff7a00" stroke-width="1.8">${g}</g></svg>`;
+  return CURC[key]=`url("data:image/svg+xml,${encodeURIComponent(svgs)}") ${arrow?'1 1':'16 16'}, ${arrow?'default':'crosshair'}`;}
+function snapCursor(onHandle){if(typeof svg==='undefined'||space||(drag&&drag.k==='pan'))return;const arrow=tool==='sel'&&!OPX;
+  if(snapPt&&!onHandle){const u=snapCurUrl(snapPt.k,arrow);if(svg.style.cursor!==u)svg.style.cursor=u;CURSNAP=u;}
+  else if(CURSNAP){CURSNAP=null;svg.style.cursor=arrow?'default':'crosshair';}}
 const SNAPNAME={end:'Punkt końcowy',sec:'Przekrój',mid:'Środek',edge:'Na krawędzi',item:'Punkt'};
 const SKP=(skip,it)=>!!skip&&(it===skip||(skip instanceof Set&&skip.has(it)));
-const SNPRI={item:0,end:0,sec:0,mid:1,edge:2};
+const SNPRI={item:0,end:0,sec:0,mid:1,edge:2,guide:2};
 function refPoints(it){const sh=cur(),fr=new Set(snapPoints(Object.assign({},sh,{items:[]}),null).map(q=>q[0].toFixed(3)+','+q[1].toFixed(3)));const r=snapPoints(Object.assign({},sh,{items:[it]}),null).filter(q=>!fr.has(q[0].toFixed(3)+','+q[1].toFixed(3)));try{itemSegs(it).forEach(s=>{r.push([s[0],s[1]],[s[2],s[3]]);});}catch(e){}return r;}
 function moveSnap(origs,dx,dy,skip){if(!snapOn)return [dx,dy];let refs=[];origs.forEach(o=>refs.push(...refPoints(o)));
   const seen=new Set();refs=refs.filter(q=>{const k=q[0].toFixed(3)+','+q[1].toFixed(3);if(seen.has(k))return false;seen.add(k);return true;}).slice(0,40);
   let best=null;refs.forEach(q=>{const t={x:q[0]+dx,y:q[1]+dy},s=doSnap(t,skip);if(!snapPt)return;const pr=SNPRI[snapPt.k]??2,d=Math.hypot(s.x-t.x,s.y-t.y);
     if(!best||pr<best.pr||(pr===best.pr&&d<best.d))best={pr,d,sx:s.x-q[0],sy:s.y-q[1],pt:snapPt};});
   snapPt=best?best.pt:null;return best?[best.sx,best.sy]:[dx,dy];}
+/* indeks przyciągania widoku: punkty i odcinki przeliczone na arkusz raz, w siatce 4 mm (szybkie wyszukiwanie przy dużych modelach) */
+const VPIDX=new WeakMap();
+function vpSnapIdx(it,s){const sig=JSON.stringify([it.x,it.y,it.wmm,it.hmm,it.crop,it.warp,it.scale,s.k,s.id,s.pixelW]);let X=VPIDX.get(it);if(X&&X.sig===sig&&X.snap===s.snap)return X;
+  const M=vpMapper(it);if(!M)return null;const S2=s.snap.s||[],P2=s.snap.p||[],V2=s.snap.v||[],pts=[],pk=[],pp=[],sg=[],C=4,map=new Map();
+  const put=(x,y,n)=>{const k=Math.floor(x/C)*100003+Math.floor(y/C);let L=map.get(k);if(!L)map.set(k,L=[]);L.push(n);};
+  const addP=(q,k,isSec)=>{if(!q)return;const n=pk.length;pts.push(q.x,q.y);pk.push(k);pp.push(isSec?1:0);put(q.x,q.y,n);};
+  for(let i=0;i<P2.length;i+=2)addP(M(P2[i],P2[i+1]),0,true);
+  for(let i=0;i<V2.length;i+=2)addP(M(V2[i],V2[i+1]),0,false);
+  for(let i=0;i<S2.length;i+=4){const a=M(S2[i],S2[i+1]),c=M(S2[i+2],S2[i+3]);addP(a,0,false);addP(c,0,false);addP(M((S2[i]+S2[i+2])/2,(S2[i+1]+S2[i+3])/2),1,false);
+    if(!a||!c)continue;const m=sg.length/4;sg.push(a.x,a.y,c.x,c.y);const L=Math.hypot(c.x-a.x,c.y-a.y),n=Math.max(1,Math.ceil(L/(C/2)));const seen=new Set();
+    for(let t=0;t<=n;t++){const x=a.x+(c.x-a.x)*t/n,y=a.y+(c.y-a.y)*t/n,k=Math.floor(x/C)*100003+Math.floor(y/C);if(seen.has(k))continue;seen.add(k);let Lc=map.get(k);if(!Lc)map.set(k,Lc=[]);Lc.push(-m-1);}}
+  X={sig,snap:s.snap,cell:C,map,pts,pk,pp,sg,pm:new Uint32Array(pk.length),sm:new Uint32Array(sg.length/4),st:0};VPIDX.set(it,X);return X;}
 function doSnap(p,skip){
   snapPt=null;if(!snapOn)return p;
   const tol=9/view.z,sh=cur();let best=null,bd=tol,pr=9;
@@ -1067,19 +1104,13 @@ function doSnap(p,skip){
   sh.items.forEach(it=>{
     if(it.t!=='vp'||SKP(skip,it))return;const s=sc(it.scene);if(!s||!s.snap)return;
     const b=bbox(it);if(p.x<b.x-tol||p.x>b.x+b.w+tol||p.y<b.y-tol||p.y>b.y+b.h+tol)return;
-    const M=vpMapper(it);if(!M)return;const S2=s.snap.s||[],P2=s.snap.p||[],V2=s.snap.v||[];
-    for(let i=0;i<P2.length;i+=2){const q=M(P2[i],P2[i+1]);if(q)take(q.x,q.y,'sec',0);}
-    for(let i=0;i<V2.length;i+=2){const q=M(V2[i],V2[i+1]);if(q)take(q.x,q.y,'end',0);}
-    for(let i=0;i<S2.length;i+=4){
-      const a=M(S2[i],S2[i+1]),c=M(S2[i+2],S2[i+3]);
-      if(a)take(a.x,a.y,'end',0);if(c)take(c.x,c.y,'end',0);
-      if(pr<1)continue;
-      const m=M((S2[i]+S2[i+2])/2,(S2[i+1]+S2[i+3])/2);if(m)take(m.x,m.y,'mid',1);
-      if(pr<2||!a||!c)continue;
-      const dx=c.x-a.x,dy=c.y-a.y,l2=dx*dx+dy*dy;if(!l2)continue;let t=((p.x-a.x)*dx+(p.y-a.y)*dy)/l2;if(t<0||t>1)continue;
-      take(a.x+t*dx,a.y+t*dy,'edge',2);
-    }
+    const X=vpSnapIdx(it,s);if(!X)return;const C=X.cell,r=Math.ceil(tol/C),gx=Math.floor(p.x/C),gy=Math.floor(p.y/C),stamp=++X.st;
+    for(let a=gx-r;a<=gx+r;a++)for(let bq=gy-r;bq<=gy+r;bq++){const L=X.map.get(a*100003+bq);if(!L)continue;
+      for(const n of L){if(n>=0){if(X.pm[n]===stamp)continue;X.pm[n]=stamp;const k=X.pk[n];if(k===1&&pr<1)continue;take(X.pts[2*n],X.pts[2*n+1],k===0?(X.pp[n]?'sec':'end'):'mid',k);}
+        else{const m=-n-1;if(pr<2||X.sm[m]===stamp)continue;X.sm[m]=stamp;const ax=X.sg[4*m],ay=X.sg[4*m+1],dx=X.sg[4*m+2]-ax,dy=X.sg[4*m+3]-ay,l2=dx*dx+dy*dy;if(!l2)continue;const t=((p.x-ax)*dx+(p.y-ay)*dy)/l2;if(t<0||t>1)continue;take(ax+t*dx,ay+t*dy,'edge',2);}}}
   });
+  {const G=sh.guides||[];const hs=G.filter(g=>g.o==='h'),vs=G.filter(g=>g.o==='v');
+    hs.forEach(h=>vs.forEach(v=>take(v.v,h.v,'item',0)));G.forEach(g=>{if(g.o==='h')take(p.x,g.v,'guide',2);else take(g.v,p.y,'guide',2);});}
   if(best){snapPt=best;return {x:best.x,y:best.y};}return p;
 }
 function orthoFix(a,p,ev){if(a&&((ev&&ev.shiftKey)||orthoOn)){const dx=Math.abs(p.x-a.x),dy=Math.abs(p.y-a.y);return dx>dy?{x:p.x,y:a.y}:{x:a.x,y:p.y};}return p;}
@@ -1130,7 +1161,7 @@ function render(){
     bboxHandles(B,'g').forEach(h=>{o+=`<rect x="${h.x-4.5/z}" y="${h.y-4.5/z}" width="${9/z}" height="${9/z}" rx="${1.5/z}" fill="#fff" stroke="${SELC}" stroke-width="${1.5/z}" data-h="${h.k}" style="cursor:${['g0','g4'].includes(h.k)?'nwse':['g2','g6'].includes(h.k)?'nesw':['g1','g5'].includes(h.k)?'ns':'ew'}-resize"/>`;});}}
   if(draft&&draft.k==='win'){const a=draft.a,m=mouse,cr=m.x<a.x;o+=`<rect x="${Math.min(a.x,m.x)}" y="${Math.min(a.y,m.y)}" width="${Math.abs(m.x-a.x)}" height="${Math.abs(m.y-a.y)}" fill="rgba(0,0,0,.05)" stroke="#000" stroke-width="${1/z}" ${cr?`stroke-dasharray="${4/z} ${3/z}"`:''} pointer-events="none"/>`;}
   o+=`<defs><filter id="hlf" x="-5%" y="-5%" width="110%" height="110%"><feMorphology operator="dilate" radius="${(1.1/z).toFixed(4)}" in="SourceAlpha" result="d"/><feFlood flood-color="${HOVC}"/><feComposite in2="d" operator="in"/></filter></defs>`;
-  if(HOVER&&HOVER!==sel&&!(typeof MSEL!=='undefined'&&MSEL.includes(HOVER))&&!drag){const hv=sh.items.find(i=>i.id===HOVER);if(hv)o+=hlSvg(hv,0.45,z);}
+  if(false&&HOVER&&HOVER!==sel&&!(typeof MSEL!=='undefined'&&MSEL.includes(HOVER))&&!drag){const hv=sh.items.find(i=>i.id===HOVER);if(hv)o+=hlSvg(hv,0.45,z);}
   if(sel){const it=sh.items.find(i=>i.id===sel);
     if(it){const b=bbox(it),pd=2/z;
       o+=hlSvg(it,0.75,z);
@@ -1142,13 +1173,15 @@ function render(){
   if(pending&&tool==='place'){const s=sc(pending);if(s){const v={scene:pending,scale:bestScale(s,sh),wmm:Math.min(140,inner(sh).w*.6),crop:cropDef(s)};const zz=vpSize(v);
     o+=`<rect x="${mouse.x-zz.w/2}" y="${mouse.y-zz.h/2}" width="${zz.w}" height="${zz.h}" fill="rgba(0,0,0,.05)" stroke="${SELC}" stroke-width="${1.5/z}" stroke-dasharray="${6/z} ${3/z}" pointer-events="none"/>`+
       `<text x="${mouse.x-zz.w/2}" y="${mouse.y-zz.h/2-3/z}" font-size="${12/z}" fill="${SELC}" font-family="${FONT}" pointer-events="none">${esc(s.name)}${v.scale?'  1:'+v.scale:''}</text>`;}}
-  if(snapPt){const q=snapPt,r=5/z,st=`fill="none" stroke="#000" stroke-width="${1.8/z}"`;let mk;
-    if(q.k==='mid')mk=`<polygon points="${q.x},${q.y-r*1.2} ${q.x+r*1.1},${q.y+r*.8} ${q.x-r*1.1},${q.y+r*.8}" ${st}/>`;
-    else if(q.k==='edge')mk=`<path d="M${q.x-r} ${q.y-r}L${q.x+r} ${q.y+r}M${q.x+r} ${q.y-r}L${q.x-r} ${q.y+r}" ${st}/>`;
-    else if(q.k==='sec')mk=`<polygon points="${q.x},${q.y-r*1.3} ${q.x+r*1.3},${q.y} ${q.x},${q.y+r*1.3} ${q.x-r*1.3},${q.y}" ${st}/>`;
-    else mk=`<rect x="${q.x-r}" y="${q.y-r}" width="${2*r}" height="${2*r}" ${st}/>`;
-    o+=`<g pointer-events="none">${mk.replace(/stroke="#000" stroke-width="[^"]+"/g,`stroke="#fff" stroke-width="${4.5/z}"`)}${mk}<text x="${q.x+9/z}" y="${q.y+16/z}" font-size="${10.5/z}" fill="#000" stroke="#fff" stroke-width="${3/z}" paint-order="stroke" font-family="Segoe UI,Arial" font-weight="600">${SNAPNAME[q.k]||''}</text></g>`;}
-  svg.innerHTML=o;
+  {const G=sh.guides||[],w=W()/z,h=H()/z,x0=view.cx-w/2,y0=view.cy-h/2;
+    G.forEach((g,i)=>{const d=g.o==='h'?`M${x0} ${g.v}H${x0+w}`:`M${g.v} ${y0}V${y0+h}`;
+      o+=`<path d="${d}" stroke="#00a8ff" stroke-width="${1/z}" pointer-events="none"/><path d="${d}" stroke="transparent" stroke-width="${7/z}" data-g="${i}" style="cursor:${g.o==='h'?'ns':'ew'}-resize"/>`;});}
+  if(OPX&&OPX.base){const B=OPX.base,M=OPX.cur||B,st=`stroke="#ff7a00" stroke-width="${1.2/z}" stroke-dasharray="${5/z} ${3/z}" fill="none" pointer-events="none"`;
+    if(OPX.k==='mir'){const dx=M.x-B.x,dy=M.y-B.y,L=Math.hypot(dx,dy);if(L>1e-6){const e=4000;o+=`<path d="M${B.x-dx/L*e} ${B.y-dy/L*e}L${B.x+dx/L*e} ${B.y+dy/L*e}" ${st}/>`;}}
+    else if(OPX.k==='rot'){if(OPX.ref)o+=`<path d="M${OPX.ref.x} ${OPX.ref.y}L${B.x} ${B.y}L${M.x} ${M.y}" ${st}/>`;else o+=`<path d="M${B.x} ${B.y}L${M.x} ${M.y}" ${st}/>`;}
+    else o+=`<path d="M${B.x} ${B.y}L${M.x} ${M.y}" ${st}/>`;
+    o+=`<circle cx="${B.x}" cy="${B.y}" r="${3/z}" fill="#ff7a00" pointer-events="none"/>`;}
+  svg.innerHTML=o;snapCursor();drawRulers();
   $('stSheet').innerHTML=`<b>${pageNo(sh)}. ${esc(sh.name)}</b>&nbsp;·&nbsp;${sh.size} ${sh.orient==='L'?'poziomo':'pionowo'}`;
   if(editing)placeEditor();
 }
@@ -1234,7 +1267,7 @@ function chainOf(sh,d){if(d.t!=='dim')return [d.id];const A=dimAxes(d),key=o=>{c
   return [...got];}
 /* przesuwanie z przyciąganiem geometrii: narożniki/końce przesuwanego elementu trafiają dokładnie w punkt lub linię */
 function lockSnap(origs,dx,dy,skip){let [sx,sy]=moveSnap(Array.isArray(origs)?origs:[origs],dx,dy,skip);if(drag&&drag.axis==='x')sy=0;else if(drag&&drag.axis==='y')sx=0;return [sx,sy];}
-function axisLock(ev,dx,dy){ // Shift: oś wybrana raz – na początku ruchu – i trzymana do końca przeciągania
+function axisLock(ev,dx,dy){if(AXL&&drag){drag.axis=AXL;return AXL==='x'?[dx,0]:[0,dy];} // Shift: oś wybrana raz – na początku ruchu – i trzymana do końca przeciągania
   if(!(ev&&ev.shiftKey)){if(drag)drag.axis=null;return [dx,dy];}
   if(drag&&!drag.axis){if(Math.hypot(dx,dy)<3/view.z)return [0,0];drag.axis=Math.abs(dx)>=Math.abs(dy)?'x':'y';}
   const ax=drag?drag.axis:(Math.abs(dx)>=Math.abs(dy)?'x':'y');return ax==='x'?[dx,0]:[0,dy];}
@@ -1746,12 +1779,13 @@ function confirmBox(msg,ok){modal('Potwierdź',`<div style="color:var(--t2)">${e
 let lastEv=null;
 function chainDim(d,p){const dir=d.dir==='a'||d.dir==='f'?'f':d.dir;const t={t:'dim',dir,ux:d.u.x,uy:d.u.y,x1:d.a.x,y1:d.a.y,x2:p.x,y2:p.y,sc:d.sc,size:TS.dimSize};
   const ax=dimAxes(t);t.off=d.c-(d.a.x*ax.nx+d.a.y*ax.ny);return t;}
-function pointer(ev){lastEv=ev;const sh=cur();if(!sh)return{x:0,y:0};let p=doSnap(toMM(ev),drag&&(drag.its?new Set(drag.its):drag.it));
+function pointer(ev){lastEv=ev;const sh=cur();if(!sh)return{x:0,y:0};let p=doSnap(toMM(ev),OPX?(OPX.base?new Set(OPX.its):null):drag&&(drag.its?new Set(drag.its):drag.it));
   if(S.grid&&S.grid.on&&S.grid.snap&&!snapPt&&!(drag&&drag.k==='move')){const g=S.grid.step;p={x:Math.round(p.x/g)*g,y:Math.round(p.y/g)*g};}
   const a=draft&&(draft.a||(draft.pts&&draft.pts[draft.pts.length-1]&&{x:draft.pts[draft.pts.length-1][0],y:draft.pts[draft.pts.length-1][1]}));if(a&&draft.k!=='calv')p=orthoFix(a,p,ev);
   if(a&&draft.k==='lpts'&&!snapPt){const dx=p.x-a.x,dy=p.y-a.y,ang=Math.abs(Math.atan2(dy,dx)*180/Math.PI); // etykieta: automatyczny pion / poziom
     if(Math.abs(ang-90)<15)p={x:a.x,y:p.y};else if(ang<15||ang>165)p={x:p.x,y:a.y};}
   if(a&&draft.k==='lpts'&&snapPt){const dx=Math.abs(p.x-a.x),dy=Math.abs(p.y-a.y);if(dx<dy*0.27)p={x:a.x,y:p.y};}
+  {const anc=a||(drag&&drag.anchor)||(OPX&&OPX.base);if(AXL&&anc)p=AXL==='x'?{x:p.x,y:anc.y}:{x:anc.x,y:p.y};}
   mouse=p;return p;}
 function sheetMainScale(sh){const v=sh.items.find(i=>i.t==='vp'&&i.scale);return v?v.scale:null;}
 function drawScale(sh,p){const d=TS.drawSc||'auto';if(d==='paper')return null;if(d!=='auto')return +d;return scaleAt(sh,p)||sheetMainScale(sh);}
@@ -1875,6 +1909,9 @@ function applyCal(){const d=draft;if(!d||d.k!=='calv')return;const R=+$('calIn')
 svg.addEventListener('pointerdown',ev=>{
   hideCtx();const sh=cur();if(!sh)return;
   if(ROT&&ev.button===0){ev.preventDefault();endRotate(true);return;}if(ROT&&ev.button===2){endRotate(false);return;}
+  if(OPX&&ev.button===0){ev.preventDefault();opClick(pointer(ev),ev);return;}if(OPX&&ev.button===2){opCancel();return;}
+  if(ev.button===0&&!space&&ev.target.dataset&&ev.target.dataset.g!=null&&tool==='sel'){const gi=+ev.target.dataset.g,g=(sh.guides||[])[gi];if(g){drag={k:'guide',g,moved:false};svg.setPointerCapture(ev.pointerId);return;}}
+  if(!draft)AXL=null;
   if(ev.button===1||(ev.button===0&&space)){drag={k:'pan',sx:ev.clientX,sy:ev.clientY,cx:view.cx,cy:view.cy};svg.setPointerCapture(ev.pointerId);svg.style.cursor='grabbing';ev.preventDefault();return;}
   if(ev.button!==0)return;
   ev.preventDefault();
@@ -1885,12 +1922,12 @@ svg.addEventListener('pointerdown',ev=>{
   lastClk={t:now,x:ev.clientX,y:ev.clientY};
   if(tool==='sel'){
     const hk=ev.target.dataset&&ev.target.dataset.h;
-    if(hk&&hk[0]==='g'&&MSEL.length>1){const its=sh.items.filter(i=>MSEL.includes(i.id));const GB=unionBox(its),gh=bboxHandles(GB,'g').find(x=>x.k===hk);drag={k:'gscale',h:hk,its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),B:GB,off:gh?{x:gh.x-raw.x,y:gh.y-raw.y}:null,moved:false};svg.setPointerCapture(ev.pointerId);return;}
+    if(hk&&hk[0]==='g'&&MSEL.length>1){const its=sh.items.filter(i=>MSEL.includes(i.id));const GB=unionBox(its),gh=bboxHandles(GB,'g').find(x=>x.k===hk);drag={k:'gscale',anchor:raw,h:hk,its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),B:GB,off:gh?{x:gh.x-raw.x,y:gh.y-raw.y}:null,moved:false};svg.setPointerCapture(ev.pointerId);return;}
     if(hk&&sel){const hi=sh.items.find(i=>i.id===sel);let h=hk;
       if(hi.t==='shape'&&h[0]==='v'&&ev.altKey){removeVertex(hi,+h.slice(1));return;}
       if(hi.t==='shape'&&h[0]==='m'){const i=+h.slice(1);if(hi.kind==='rect'){hi.pts=rectPts(hi);hi.kind='poly';hi.closed=true;['x1','y1','x2','y2'].forEach(k=>delete hi[k]);}
         const n=hi.pts.length,a=hi.pts[i],b2=hi.pts[(i+1)%n];hi.pts.splice(i+1,0,[(a[0]+b2[0])/2,(a[1]+b2[1])/2]);h='v'+(i+1);}
-      {const hp=handlesFor(hi).find(x=>x.k===h);drag={k:'handle',h,it:hi,orig:JSON.parse(JSON.stringify(hi)),moved:false,off:hp&&!hp.add?{x:hp.x-raw.x,y:hp.y-raw.y}:null};}
+      {const hp=handlesFor(hi).find(x=>x.k===h);drag={k:'handle',h,it:hi,orig:JSON.parse(JSON.stringify(hi)),moved:false,anchor:raw,off:hp&&!hp.add?{x:hp.x-raw.x,y:hp.y-raw.y}:null};}
       if(hi.t==='dim'&&(h==='da'||h==='db')){const px=h==='da'?hi.x1:hi.x2,py=h==='da'?hi.y1:hi.y2,gc=dimGeom(hi).c;
         drag.links=sh.items.filter(o=>o!==hi&&o.t==='dim'&&Math.abs(dimGeom(o).c-gc)<0.05).flatMap(o=>[['1',o],['2',o]].filter(([k,o2])=>Math.hypot(o2['x'+k]-px,o2['y'+k]-py)<0.05).map(([k,o2])=>({o:o2,k,c:dimGeom(o2).c})));}
       svg.setPointerCapture(ev.pointerId);return;}
@@ -1898,21 +1935,20 @@ svg.addEventListener('pointerdown',ev=>{
     if(selMark){selMark=null;}
     const selIt=sel&&sh.items.find(i=>i.id===sel);
     if(selIt&&selIt.t==='shape'&&EDITID===selIt.id&&!ev.shiftKey&&!ev.ctrlKey){const ei=edgeAt(selIt,raw,tol);if(ei>=0){const EP=selIt.kind==='rect'?rectPts(selIt):selIt.pts,e0=EP[ei],e1=EP[(ei+1)%EP.length],ex=e1[0]-e0[0],ey=e1[1]-e0[1],el=ex*ex+ey*ey||1,et=((raw.x-e0[0])*ex+(raw.y-e0[1])*ey)/el;
-      drag={k:'edge',it:selIt,i:ei,orig:JSON.parse(JSON.stringify(selIt)),start:raw,proj:{x:e0[0]+et*ex,y:e0[1]+et*ey},moved:false};svg.setPointerCapture(ev.pointerId);return;}}
+      drag={k:'edge',anchor:raw,it:selIt,i:ei,orig:JSON.parse(JSON.stringify(selIt)),start:raw,proj:{x:e0[0]+et*ex,y:e0[1]+et*ey},moved:false};svg.setPointerCapture(ev.pointerId);return;}}
     let f=pickItem(sh,raw,tol);
     if(f&&(ev.ctrlKey||ev.metaKey)){ // Ctrl + przeciągnięcie = kopia (pojedynczy element albo całe zaznaczenie)
       const src=MSEL.includes(f.id)?MSEL.map(id=>sh.items.find(i=>i.id===id)).filter(Boolean):[f];
       const gm={};const its=src.map(o=>{const q=JSON.parse(JSON.stringify(o));q.id=nid();if(q.grp)q.grp=gm[o.grp]=gm[o.grp]||('g'+nid());sh.items.push(q);return q;});
       if(its.length>1){MSEL=its.map(i=>i.id);sel=null;}else{MSEL=[];sel=its[0].id;}
-      drag={k:'gmove',its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),start:p,moved:true};svg.setPointerCapture(ev.pointerId);$('stTool').textContent='Kopiowanie – puść, aby wstawić';renderRight();render();return;}
-    if(f&&MSEL.includes(f.id)){let its=MSEL.map(id=>sh.items.find(i=>i.id===id)).filter(Boolean);const vv=its.filter(i=>i.t==='vp');if(vv.length)its=[...new Set([...its,...attachedTo(sh,vv)])];drag={k:'gmove',its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),start:p,moved:false,sc:ev.shiftKey?f.id:null};svg.setPointerCapture(ev.pointerId);return;}
+      drag={k:'gmove',its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),start:raw,moved:true};svg.setPointerCapture(ev.pointerId);$('stTool').textContent='Kopiowanie – puść, aby wstawić';renderRight();render();return;}
+    if(f&&MSEL.includes(f.id)){let its=MSEL.map(id=>sh.items.find(i=>i.id===id)).filter(Boolean);drag={k:'gmove',its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),start:raw,moved:false,sc:ev.shiftKey?f.id:null};svg.setPointerCapture(ev.pointerId);return;}
     if(EDITID&&(!f||f.id!==EDITID)){EDITID=null;}
-    if(f&&f.grp&&!ev.shiftKey&&!ev.ctrlKey&&!MSEL.includes(f.id)&&EDITID!==f.id){const g=sh.items.filter(i=>i.grp===f.grp);if(g.length>1){MSEL=g.map(i=>i.id);sel=null;renderRight();drag={k:'gmove',its:g,orig:g.map(i=>JSON.parse(JSON.stringify(i))),start:p,moved:false};svg.setPointerCapture(ev.pointerId);render();return;}}
+    if(f&&f.grp&&!ev.shiftKey&&!ev.ctrlKey&&!MSEL.includes(f.id)&&EDITID!==f.id){const g=sh.items.filter(i=>i.grp===f.grp);if(g.length>1){MSEL=g.map(i=>i.id);sel=null;renderRight();drag={k:'gmove',its:g,orig:g.map(i=>JSON.parse(JSON.stringify(i))),start:raw,moved:false};svg.setPointerCapture(ev.pointerId);render();return;}}
     const prevM=MSEL.length?MSEL.slice():(sel?[sel]:[]);
-    if(f&&ev.shiftKey&&prevM.length){MSEL=prevM;sel=null;if(!MSEL.includes(f.id)){drag={k:'gmove',its:[],orig:[],start:p,moved:false,sc:f.id};return;}}
+    if(f&&ev.shiftKey&&prevM.length){MSEL=prevM;sel=null;if(!MSEL.includes(f.id)){drag={k:'gmove',its:[],orig:[],start:raw,moved:false,sc:f.id};return;}}
     MSEL=[];
-    if(f&&f.t==='dim'){const ch=chainOf(sh,f);if(ch.length>1){MSEL=ch;sel=f.id;renderRight();const its=ch.map(id=>sh.items.find(i=>i.id===id));drag={k:'gmove',its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),start:p,moved:false};svg.setPointerCapture(ev.pointerId);render();return;}}
-    if(f&&f.t==='vp'){const att=attachedTo(sh,[f]);if(att.length){sel=f.id;renderRight();const its=[f,...att];drag={k:'gmove',its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),start:p,moved:false,lead:f};svg.setPointerCapture(ev.pointerId);render();return;}}
+    if(f&&f.t==='dim'){const ch=chainOf(sh,f);if(ch.length>1){MSEL=ch;sel=f.id;renderRight();const its=ch.map(id=>sh.items.find(i=>i.id===id));drag={k:'gmove',its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),start:raw,moved:false};svg.setPointerCapture(ev.pointerId);render();return;}}
     if(!f&&sh.kind==='mat'){const q=boardPartAt(raw);if(q&&q.part==='title'){sel=null;renderRight();const B=sh.board;B.off=B.off||{};const o0=B.off.title||[0,0];drag={k:'cmove',part:'title',o0:[...o0],start:raw,moved:false};svg.setPointerCapture(ev.pointerId);render();return;}}
     if(!f&&sh.kind==='cover'){const part=coverPartAt(raw);if(part){sel=null;renderRight();const cv=sh.cover;cv.off=cv.off||{};const o0=cv.off[part]||[0,0];drag={k:'cmove',part,o0:[...o0],start:raw,moved:false};svg.setPointerCapture(ev.pointerId);render();return;}}
     sel=f?f.id:null;renderRight();
@@ -1992,6 +2028,8 @@ svg.addEventListener('pointerdown',ev=>{
 svg.addEventListener('pointermove',ev=>{
   const sh=cur();if(!sh)return;
   if(ROT){mouse=toMM(ev);if(!ROT.typed||document.activeElement!==$('rotIn'))rotateMouse(ev);return;}
+  if(OPX){const q=pointer(ev);opMove(q,ev);render();return;}
+  if(drag&&drag.k==='guide'){guideMove(drag.g,ev);drag.moved=true;render();return;}
   if(drag&&drag.k==='erase'){eraseAt(toMM(ev));return;}
   if(drag&&drag.k==='mmove'){const q=toMM(ev),dx=q.x-drag.start.x,dy=q.y-drag.start.y;moveItem(drag.m,drag.orig,dx,dy);drag.moved=true;render();return;}
   if(draft&&draft.k==='mpen'){const q=toMM(ev),l=draft.pts[draft.pts.length-1];if(Math.hypot(q.x-l[0],q.y-l[1])>0.6/view.z*3)draft.pts.push([q.x,q.y]);mouse=q;render();return;}
@@ -2040,13 +2078,15 @@ svg.addEventListener('pointermove',ev=>{
     else if(h==='off'){it.off=dimOffFrom({dir:it.dir,a:{x:it.x1,y:it.y1},b:{x:it.x2,y:it.y2}},p);}
     render();return;}
   if(tool==='sel'&&!space){const raw=toMM(ev),onH=ev.target.dataset&&ev.target.dataset.h;let hv=null;
-    if(!drag&&!onH){const si=sel&&sh.items.find(i=>i.id===sel);if(si&&si.t==='shape'&&EDITID===si.id&&edgeAt(si,raw,4/view.z)>=0){svg.style.cursor=si.kind==='circle'?'ew-resize':'grab';hv=si.id;}else{const f=pickItem(sh,raw,4/view.z);hv=f?f.id:null;svg.style.cursor='default';}}
+    if(!drag&&!onH){const si=sel&&sh.items.find(i=>i.id===sel);if(si&&si.t==='shape'&&EDITID===si.id&&edgeAt(si,raw,4/view.z)>=0){svg.style.cursor=si.kind==='circle'?'ew-resize':'grab';}else svg.style.cursor='default';}
     else svg.style.cursor=onH?'pointer':'default';
-    if(hv!==HOVER){HOVER=hv;render();}}
-  else if(HOVER){HOVER=null;render();}
-  render();
+  }
+  if(tool!=='sel'||drag||draft||ROT||OPX)render();else snapCursor(ev.target.dataset&&ev.target.dataset.h);
 });
+function guideMove(g,ev){const q=doSnap(toMM(ev),null);g.v=snapPt?(g.o==='h'?snapPt.y:snapPt.x):(g.o==='h'?q.y:q.x);snapCursor();}
+function overRuler(ev){return ['rulT','rulL','rulC'].some(id=>{const e=$(id);if(!e)return false;const r=e.getBoundingClientRect();return ev.clientX>=r.left&&ev.clientX<=r.right&&ev.clientY>=r.top&&ev.clientY<=r.bottom;});}
 svg.addEventListener('pointerup',ev=>{
+  if(drag&&drag.k==='guide'){const g=drag.g;drag=null;const sh=cur();if(overRuler(ev)||ev.clientX<svg.getBoundingClientRect().left||ev.clientY<svg.getBoundingClientRect().top){sh.guides=(sh.guides||[]).filter(x=>x!==g);toast('Usunięto linię pomocniczą');}push();render();return;}
   if(draft&&draft.k==='win'){const d=draft,q=mouse,sh=cur();draft=null;
     if(Math.abs(q.x-d.a.x)>1.5/view.z*3||Math.abs(q.y-d.a.y)>1.5/view.z*3){const x0=Math.min(d.a.x,q.x),x1=Math.max(d.a.x,q.x),y0=Math.min(d.a.y,q.y),y1=Math.max(d.a.y,q.y),cross=q.x<d.a.x;
       const ids=sh.items.filter(it=>{const b=bbox(it);return cross?!(b.x>x1||b.x+b.w<x0||b.y>y1||b.y+b.h<y0):(b.x>=x0&&b.x+b.w<=x1&&b.y>=y0&&b.y+b.h<=y1);}).map(i=>i.id);
@@ -2138,6 +2178,37 @@ function opTargets(f){const sh=cur();let ids=f?(MSEL.includes(f.id)?MSEL.slice()
 function flipItems(its,axis){if(!its.length)return;const B=unionBox(its),A={x:B.x+B.w/2,y:B.y+B.h/2};
   its.forEach(it=>{const o=JSON.parse(JSON.stringify(it));scaleItem(it,o,A,axis==='h'?-1:1,axis==='v'?-1:1);});push();render();renderRight();toast(axis==='v'?'Odbito w pionie':'Odbito w poziomie');}
 /* obrót: Q – ruch myszy obraca (Shift co 15°), można wpisać kąt; Enter / klik zatwierdza, Esc anuluje */
+/* Ctrl+D przesuń · Ctrl+E obróć · Ctrl+M odbij; z Shift – kopia. Punkty wskazuje się kliknięciem (z przyciąganiem), strzałki blokują oś */
+function mirrorItem(it,o,A,B){const dx=B.x-A.x,dy=B.y-A.y;if(Math.hypot(dx,dy)<1e-9)return;
+  Object.keys(it).forEach(k=>delete it[k]);Object.assign(it,JSON.parse(JSON.stringify(o)));
+  if(Math.abs(dy)<1e-9*Math.abs(dx)||Math.abs(dy/dx)<1e-9){scaleItem(it,JSON.parse(JSON.stringify(o)),A,1,-1);return;}
+  if(Math.abs(dx)<1e-9*Math.abs(dy)){scaleItem(it,JSON.parse(JSON.stringify(o)),A,-1,1);return;}
+  const th=Math.atan2(dy,dx)*180/Math.PI;rotateItem(it,o,A,-th);const o1=JSON.parse(JSON.stringify(it));scaleItem(it,o1,A,1,-1);const o2=JSON.parse(JSON.stringify(it));rotateItem(it,o2,A,th);}
+const OPN={move:'Przesuń',rot:'Obróć',mir:'Odbij'};
+function startOp(k,copy){if(ROT)endRotate(false);if(OPX)opCancel();let its=opTargets(null);if(!its.length)return toast('Najpierw zaznacz element');const sh=cur();
+  if(copy){const gm={};its=its.map(o=>{const q=JSON.parse(JSON.stringify(o));q.id=nid();if(q.grp)q.grp=gm[o.grp]=gm[o.grp]||('g'+nid());sh.items.push(q);return q;});}
+  OPX={k,copy,its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),base:null,ref:null,cur:null};AXL=null;EDITID=null;opStatus();svg.style.cursor='crosshair';render();}
+function opStatus(){if(!OPX)return;const t=OPN[OPX.k]+(OPX.copy?' (kopia)':'')+': ';
+  $('stTool').textContent=t+(OPX.k==='move'?(OPX.base?'wskaż punkt docelowy':'wskaż punkt bazowy'):OPX.k==='rot'?(!OPX.base?'wskaż środek obrotu':!OPX.ref?'wskaż punkt odniesienia lub wpisz kąt':'wskaż kąt lub wpisz go'):(OPX.base?'wskaż drugi punkt osi odbicia (Shift – pion/poziom)':'wskaż pierwszy punkt osi odbicia'))+' · strzałki – blokada osi · Esc – anuluj';}
+function opApply(){const O=OPX,B=O.base,M=O.cur;if(!B||!M)return;
+  if(O.k==='move')O.its.forEach((it,i)=>moveItem(it,O.orig[i],M.x-B.x,M.y-B.y));
+  else if(O.k==='mir')O.its.forEach((it,i)=>mirrorItem(it,O.orig[i],B,M));
+  else if(O.k==='rot'&&O.ref){let d=(Math.atan2(M.y-B.y,M.x-B.x)-Math.atan2(O.ref.y-B.y,O.ref.x-B.x))*180/Math.PI;d=((d+540)%360)-180;O.deg=d;const inp=$('rotIn');if(inp&&document.activeElement!==inp)inp.value=String(+(-d).toFixed(2));O.its.forEach((it,i)=>rotateItem(it,O.orig[i],B,d));}}
+function opMove(p,ev){if(!OPX)return;if(OPX.base&&OPX.k!=='rot'&&!snapPt&&!AXL)p=orthoFix(OPX.base,p,ev);OPX.cur=p;if(OPX.base&&(OPX.k!=='rot'||OPX.ref))opApply();}
+function opClick(p,ev){const O=OPX;if(!O.base){O.base=p;O.cur=p;if(O.k==='rot')angleBox(true);opStatus();render();return;}
+  if(O.k==='rot'&&!O.ref){if(Math.hypot(p.x-O.base.x,p.y-O.base.y)<0.01)return;O.ref=p;opStatus();render();return;}
+  opMove(p,ev);opCommit();}
+function opCommit(){const O=OPX;if(!O)return;OPX=null;AXL=null;angleBox(false);const ids=O.its.map(i=>i.id);if(ids.length>1){MSEL=ids;sel=null;}else{MSEL=[];sel=ids[0];}
+  push();renderRight();renderSheets&&renderSheets();svg.style.cursor='default';$('stTool').textContent=OPN[O.k]+(O.copy?' – kopia wstawiona':' – gotowe');render();}
+function opCancel(){const O=OPX;if(!O)return;OPX=null;AXL=null;angleBox(false);const sh=cur();
+  if(O.copy)sh.items=sh.items.filter(i=>!O.its.includes(i));else O.its.forEach((it,i)=>{Object.keys(it).forEach(k=>delete it[k]);Object.assign(it,O.orig[i]);});
+  svg.style.cursor='default';$('stTool').textContent='Anulowano';render();renderRight();}
+function angleBox(on){let bx=$('rotBox');if(!on){if(bx&&OPX==null&&!ROT){const ri=$('rotIn');if(ri)ri.blur();bx.style.display='none';}return;}
+  if(!bx){bx=document.createElement('div');bx.id='rotBox';document.body.appendChild(bx);}const sp=mmToScreen(OPX.base);
+  bx.innerHTML=`<div class="rt">${ico('refresh')}Obrót${OPX.copy?' – kopia':''}</div><div class="rr"><input id="rotIn" class="in" type="text" inputmode="decimal" value="0"><span>°</span></div><div class="hint">Wpisz kąt (dodatni = przeciwnie do wskazówek zegara) albo wskaż myszą punkt odniesienia i kąt.<br><b>Enter</b> – zatwierdź · <b>Esc</b> – anuluj</div>`;
+  bx.style.display='block';bx.style.left=Math.min(innerWidth-250,sp.x+24)+'px';bx.style.top=Math.min(innerHeight-150,sp.y+24)+'px';const inp=$('rotIn');
+  inp.oninput=()=>{if(!OPX)return;const v=parseFloat(inp.value.replace(',','.'));const d=isFinite(v)?-v:0;OPX.deg=d;OPX.its.forEach((it,i)=>rotateItem(it,OPX.orig[i],OPX.base,d));render();};
+  inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();opCommit();}else if(e.key==='Escape'){e.preventDefault();opCancel();}};setTimeout(()=>{inp.focus();inp.select();},20);}
 let ROT=null;
 function startRotate(){const its=opTargets(null);if(!its.length)return toast('Zaznacz element do obrócenia');if(ROT)endRotate(false);
   const B=unionBox(its),c={x:B.x+B.w/2,y:B.y+B.h/2};ROT={its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),c,a0:Math.atan2(mouse.y-c.y,mouse.x-c.x),deg:0,typed:false};
@@ -2155,7 +2226,7 @@ function endRotate(ok){if(!ROT)return;if(!ok)ROT.its.forEach((it,i)=>rotateItem(
 function mmToScreen(p){const pt=svg.createSVGPoint();pt.x=p.x;pt.y=p.y;const q=pt.matrixTransform(svg.getScreenCTM());return {x:q.x,y:q.y};}
 function hideCtx(){$('ctx').style.display='none';}
 svg.addEventListener('contextmenu',ev=>{
-  ev.preventDefault();const sh=cur();if(!sh)return;
+  ev.preventDefault();const sh=cur();if(!sh)return;if(OPX||ROT)return;
   {const hk=ev.target.dataset&&ev.target.dataset.h,si=sel&&sh.items.find(i=>i.id===sel);
     if(hk&&hk[0]==='v'&&si&&si.t==='shape'&&si.pts){const i=+hk.slice(1),cur0=si.rv&&si.rv[i]!=null?si.rv[i]:(si.rad||0);
       showPop(ev.clientX+10,ev.clientY+10,`<div style="font-weight:600;margin-bottom:8px">Promień narożnika (punkt ${i+1})</div><div class="r"><label>Promień [mm]</label><input class="in" type="number" min="0" step="0.5" style="width:110px" value="${cur0}"></div><div class="hint">Puste = jak dla wszystkich narożników (${si.rad||0} mm).</div>`,vs=>{
@@ -2171,7 +2242,7 @@ svg.addEventListener('contextmenu',ev=>{
   const p=toMM(ev);let f=null;for(let i=sh.items.length-1;i>=0;i--){if(hit(sh.items[i],p,6/view.z)){f=sh.items[i];break;}}
   sel=f?f.id:null;renderRight();render();
   const m=$('ctx');let h='';
-  if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="dup">${ico('copy')}Duplikuj<kbd>Ctrl+D</kbd></button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button><hr><div class="csub"><button class="cs">${ico('refresh')}Odbicie<span class="car">▸</span></button><div class="csm"><button data-c="flipv">${ico('up')}Odbij w pionie</button><button data-c="fliph">${ico('right')}Odbij w poziomie</button></div></div><button data-c="rot">${ico('refresh')}Obróć…<kbd>Q</kbd></button>`+
+  if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="dup">${ico('copy')}Duplikuj</button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button><hr><div class="csub"><button class="cs">${ico('refresh')}Odbicie<span class="car">▸</span></button><div class="csm"><button data-c="flipv">${ico('up')}Odbij w pionie</button><button data-c="fliph">${ico('right')}Odbij w poziomie</button><button data-c="opm">${ico('refresh')}Odbij względem linii…<kbd>Ctrl+M</kbd></button></div></div><button data-c="move">${ico('right')}Przesuń…<kbd>Ctrl+D</kbd></button><button data-c="rot">${ico('refresh')}Obróć…<kbd>Q</kbd></button>`+
     (f.t==='vp'?`<button data-c="uncrop">${ico('crop')}Kadr ze SketchUpa</button><button data-c="cal">${ico('cal')}Kalibruj skalę</button>`:'')+`<hr><button data-c="del">${ico('trash')}Usuń<kbd>Del</kbd></button>`;}
   else h=`<button data-c="fit">${ico('fit')}Pokaż cały arkusz<kbd>F</kbd></button><button data-c="dim">${ico('dim')}Wymiar<kbd>D</kbd></button><button data-c="txt">${ico('txt')}Tekst<kbd>T</kbd></button><button data-c="fill">${ico('fill')}Wypełnienie<kbd>B</kbd></button>`;
   m.innerHTML=h;m.style.display='block';
@@ -2179,6 +2250,7 @@ svg.addEventListener('contextmenu',ev=>{
   const fT=f;m.querySelectorAll('button.cs').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open');});
   m.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{hideCtx();const c=b.dataset.c;
     if(c==='flipv'||c==='fliph'){flipItems(opTargets(fT),c==='flipv'?'v':'h');return;}
+    if(c==='move'||c==='opm'){sel=fT.id;if(!MSEL.includes(fT.id))MSEL=[];startOp(c==='move'?'move':'mir',false);return;}
     if(c==='rot'){mouse=(()=>{const B=unionBox(opTargets(fT));return {x:B.x+B.w,y:B.y+B.h/2};})();if(!MSEL.includes(fT.id)){sel=fT.id;}startRotate();return;}
     if(c==='fit'){fitView();render();}else if(['dim','txt','fill'].includes(c))setTool(c);else act(c);});
 });
@@ -2202,14 +2274,16 @@ window.addEventListener('keydown',ev=>{
   if(ev.key==='PageDown'){ev.preventDefault();goSheet(S.cur+1);return;}
   if(ctrl&&k==='c'){const sh=cur(),ids=MSEL.length?MSEL:(sel?[sel]:[]);if(ids.length){CLIP=sh.items.filter(i=>ids.includes(i.id)).map(i=>JSON.parse(JSON.stringify(i)));CLIPN=0;CLIPSRC=sh.id;try{localStorage.setItem('navro-clip',JSON.stringify(CLIP));}catch(e){}toast('Skopiowano: '+CLIP.length+' – przejdź na inny arkusz i wciśnij Ctrl+V');ev.preventDefault();}return;}
   if(ctrl&&k==='v'&&!editing){PASTEWAIT=setTimeout(()=>{PASTEWAIT=null;pasteClip();},150);return;} // gdy przeglądarka nie wyśle zdarzenia „wklej”
+  if(OPX&&ev.key==='Escape'){opCancel();return;}
+  if(ev.key.startsWith('Arrow')&&!ctrl&&(OPX||draft||(drag&&['move','gmove','handle','edge','gscale'].includes(drag.k)))){ev.preventDefault();const ax=ev.key==='ArrowLeft'||ev.key==='ArrowRight'?'x':'y';AXL=AXL===ax?null:ax;if(drag&&!AXL)drag.axis=null;
+    $('stTool').textContent=AXL?`Blokada osi: ${AXL==='x'?'pozioma (←/→)':'pionowa (↑/↓)'} – naciśnij ponownie, aby zdjąć`:'Blokada osi zdjęta';if(lastEv){svg.dispatchEvent(new PointerEvent('pointermove',{clientX:lastEv.clientX,clientY:lastEv.clientY,shiftKey:lastEv.shiftKey,bubbles:true}));}return;}
+  if(ctrl&&['d','e','m'].includes(k)&&!ev.altKey){ev.preventDefault();startOp(k==='d'?'move':k==='e'?'rot':'mir',ev.shiftKey);return;}
   if(ROT&&ev.key==='Escape'){endRotate(false);return;}if(ROT&&ev.key==='Enter'){endRotate(true);return;}
   if(k==='q'&&!ctrl&&!ev.altKey&&tool==='sel'){ev.preventDefault();startRotate();return;}
   if(ctrl&&k==='g'){ev.preventDefault();const sh=cur();if(ev.shiftKey){const ids=MSEL.length?MSEL:(sel?[sel]:[]);let n=0;sh.items.forEach(i=>{if(ids.includes(i.id)&&i.grp){delete i.grp;n++;}});toast(n?'Rozgrupowano':'Nic do rozgrupowania');push();render();return;}
     if(MSEL.length<2)return toast('Zaznacz co najmniej 2 elementy (ramką lub Shift+klik), potem Ctrl+G');const g='g'+nid();sh.items.forEach(i=>{if(MSEL.includes(i.id))i.grp=g;});push();render();renderRight();toast('Zgrupowano '+MSEL.length+' elementów – Ctrl+Shift+G rozgrupowuje');return;}
-  if(ctrl&&k==='d'){const sh=cur(),ids=MSEL.length?MSEL:(sel?[sel]:[]);if(ids.length){ev.preventDefault();pasteItems(sh.items.filter(i=>ids.includes(i.id)).map(i=>JSON.parse(JSON.stringify(i))),5);}return;}
   if(ctrl&&k==='z'){ev.preventDefault();ev.shiftKey?redo():undo();return;}
   if(ctrl&&k==='y'){ev.preventDefault();redo();return;}
-  if(ctrl&&k==='d'&&sel){ev.preventDefault();act('dup');return;}
   if(ev.code==='Space'){if(!space){space=true;svg.style.cursor='grab';}ev.preventDefault();return;}
   const m={g:'inst',v:'sel',d:'dim',w:'dimc',t:'txt',l:'lead',n:'line',p:'pl',b:'fill',i:'brush',e:'eraser',c:'cal',k:'mnote',o:'mcloud',m:'mpen'};
   if(m[k]&&!ctrl&&!ev.altKey){calVp=null;setTool(m[k]);return;}
@@ -2228,7 +2302,7 @@ window.addEventListener('keydown',ev=>{
   if((ev.key==='Delete'||ev.key==='Backspace')&&sel){act('del');ev.preventDefault();}
   if(k==='f'&&!ctrl){fitView();render();}
   if(sel&&ev.key.startsWith('Arrow')){const it=cur().items.find(i=>i.id===sel);const st=ev.shiftKey?10:1;const dx=ev.key==='ArrowLeft'?-st:ev.key==='ArrowRight'?st:0,dy=ev.key==='ArrowUp'?-st:ev.key==='ArrowDown'?st:0;
-    (it.t==='vp'?[it,...attachedTo(cur(),[it])]:[it]).forEach(o=>moveItem(o,JSON.parse(JSON.stringify(o)),dx,dy));render();clearTimeout(window._ak);window._ak=setTimeout(push,400);ev.preventDefault();}
+    [it].forEach(o=>moveItem(o,JSON.parse(JSON.stringify(o)),dx,dy));render();clearTimeout(window._ak);window._ak=setTimeout(push,400);ev.preventDefault();}
 });
 window.addEventListener('keyup',ev=>{if(ev.code==='Space'){space=false;svg.style.cursor=tool==='sel'?'default':'crosshair';}});
 window.addEventListener('resize',()=>render());
@@ -2332,8 +2406,13 @@ let DIRTY=false,FH=null,AUTOT=null;
 function markDirty(){DIRTY=true;titleSync();clearTimeout(AUTOT);AUTOT=setTimeout(autosave,20000);}
 function titleSync(){const n=(S.model||'Nowy projekt')+(DIRTY?' •':'');document.title=n+' – navro. dokumentacja';const el=$('projName');if(el)el.textContent=n;}
 function projectJson(){if(editing)commitEdit();
-  return JSON.stringify({format:'navro-dok-project',version:4,printMarks:!!S.printMarks,grid:S.grid||null,instNames:S.instNames||{},unit:S.unit,model:S.model,lastFile:S.lastFile,tb:S.tb,notes:S.notes,media:Object.fromEntries(Object.entries(S.media).map(([k,m])=>[k,m.data])),sheets:S.sheets,
-    scenes:Object.values(S.scenes).map(s=>({id:s.id,name:s.name,index:s.index,pixelW:s.pixelW,pixelH:s.pixelH,perspective:s.perspective,mmPerPx:s.mmPerPx,k:s.k,userCal:s.userCal,camera:s.camera,fov:s.fov,snap:s.snap,image:s.data}))});}
+  return JSON.stringify({format:'navro-dok-project',version:4,printMarks:!!S.printMarks,grid:S.grid||null,instNames:S.instNames||{},unit:S.unit,model:S.model,lastFile:S.lastFile,tb:S.tb,notes:S.notes,sheets:S.sheets}).slice(0,-1)
+    +',"media":{'+Object.entries(S.media).map(([k,m])=>JSON.stringify(k)+':'+jstr(m.data)).join(',')+'}'
+    +',"scenes":['+Object.values(S.scenes).map(s=>JSON.stringify({id:s.id,name:s.name,index:s.index,pixelW:s.pixelW,pixelH:s.pixelH,perspective:s.perspective,mmPerPx:s.mmPerPx,k:s.k,userCal:s.userCal,camera:s.camera,fov:s.fov}).slice(0,-1)+',"snap":'+jobj(s.snap)+',"image":'+jstr(s.data)+'}').join(',')+']}';}
+/* pamięć gotowych fragmentów JSON (obrazy i dane przyciągania nie zmieniają się) – zapis i autozapis bez zacinania */
+const JOBJ=new WeakMap(),JSTR=new Map();
+function jobj(o){if(!o||typeof o!=='object')return JSON.stringify(o??null);let s=JOBJ.get(o);if(s==null){s=JSON.stringify(o);JOBJ.set(o,s);}return s;}
+function jstr(v){if(typeof v!=='string')return JSON.stringify(v??null);if(v.length<5000)return JSON.stringify(v);const k=v.length+':'+v.slice(0,64)+v.slice(-64);let s=JSTR.get(k);if(s==null){s=JSON.stringify(v);JSTR.set(k,s);if(JSTR.size>400)JSTR.delete(JSTR.keys().next().value);}return s;}
 function afterSaved(where,bak){DIRTY=false;titleSync();clearAutosave();toast('Zapisano'+(where?': '+where:'')+(bak?' · kopia zapasowa: '+bak:''));}
 async function saveProject(asNew){const data=projectJson(),name=(S.model||'projekt').replace(/[\\/:*?"<>|]/g,'_')+'.navrodok';
   if(NATIVE){const r=await NATIVE.saveProject(data,asNew?null:(S.filePath||null),name);if(!r)return false;S.filePath=r.path;afterSaved(r.path,r.backup);return true;}
@@ -2348,11 +2427,13 @@ async function saveProject(asNew){const data=projectJson(),name=(S.model||'proje
 function idb(){return new Promise((res,rej)=>{const r=indexedDB.open('navro-dok',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
 async function idbSet(k,v){try{const d=await idb();await new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=res;t.onerror=()=>rej(t.error);});}catch(e){}}
 async function idbGet(k){try{const d=await idb();return await new Promise(res=>{const r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=()=>res(r.result);r.onerror=()=>res(null);});}catch(e){return null;}}
-async function autosave(){if(!DIRTY)return;const rec={t:Date.now(),model:S.model||'',path:S.filePath||null,data:projectJson()};
-  try{if(NATIVE)await NATIVE.autosave(JSON.stringify(rec));else await idbSet('autosave',rec);$('stTool').textContent='Autozapis '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});}catch(e){}}
+let AUTOBUSY=false;
+async function autosave(){if(!DIRTY||AUTOBUSY)return;if(drag||draft||ROT||OPX||editing){clearTimeout(AUTOT);AUTOT=setTimeout(autosave,4000);return;}AUTOBUSY=true;
+  const rec={t:Date.now(),model:S.model||'',path:S.filePath||null,data:projectJson()};
+  try{if(NATIVE&&NATIVE.autosave2)await NATIVE.autosave2({t:rec.t,model:rec.model,path:rec.path},rec.data);else if(NATIVE)await NATIVE.autosave(JSON.stringify(rec));else await idbSet('autosave',rec);$('stTool').textContent='Autozapis '+new Date().toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'});}catch(e){}AUTOBUSY=false;}
 function clearAutosave(){try{if(NATIVE)NATIVE.clearAutosave();else idbSet('autosave',null);}catch(e){}}
 setInterval(autosave,120000);
-async function checkAutosave(){let rec=null;try{rec=NATIVE?JSON.parse(await NATIVE.readAutosave()||'null'):await idbGet('autosave');}catch(e){}
+async function checkAutosave(){let rec=null;try{if(NATIVE){const r=await NATIVE.readAutosave();rec=r&&typeof r==='object'?r:JSON.parse(r||'null');}else rec=await idbGet('autosave');}catch(e){}
   if(!rec||!rec.data)return;const d=new Date(rec.t);
   choiceBox('Odzyskać niezapisany projekt?',`Program nie został poprawnie zamknięty albo projekt nie był zapisany.<br>Znaleziono autozapis <b>${esc(rec.model||'projektu')}</b> z ${d.toLocaleDateString('pl-PL')}, godz. ${d.toLocaleTimeString('pl-PL',{hour:'2-digit',minute:'2-digit'})}.`,
     [['restore','Odzyskaj projekt','pri'],['drop','Odrzuć','ghost']],k=>{if(k==='restore'){loadProject(rec.data);S.filePath=rec.path||null;DIRTY=true;titleSync();toast('Projekt odzyskany z autozapisu – zapisz go (Ctrl+S)');}else clearAutosave();},'save');}
@@ -2527,6 +2608,13 @@ $('zVal').onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){const v=parseFlo
 $('zVal').onfocus=e=>{e.target.placeholder=e.target.value;e.target.value='';};$('zVal').onblur=()=>setViewBox();
 $('zIn').onclick=()=>zoomBy(1.2);$('zOut').onclick=()=>zoomBy(1/1.2);$('zFit').onclick=()=>{fitView();render();};
 $('shPrev').onclick=()=>goSheet(S.cur-1);$('shNext').onclick=()=>goSheet(S.cur+1);$('shAdd').onclick=e=>addSheetMenu(e.currentTarget);
+(()=>{const cw=$('cw');const mk=(id,css)=>{const e=document.createElement(id==='rulC'?'div':'canvas');e.id=id;e.style.cssText=css;cw.appendChild(e);return e;};
+  const T=mk('rulT','position:absolute;left:18px;top:0;height:18px;z-index:5;cursor:ns-resize'),L=mk('rulL','position:absolute;left:0;top:18px;width:18px;z-index:5;cursor:ew-resize');
+  mk('rulC','position:absolute;left:0;top:0;width:18px;height:18px;background:#181818;border-right:1px solid #333;border-bottom:1px solid #333;z-index:6');
+  [[T,'h'],[L,'v']].forEach(([el,o])=>{el.addEventListener('pointerdown',ev=>{if(ev.button!==0)return;const sh=cur();if(!sh)return;ev.preventDefault();sh.guides=sh.guides||[];const g={o,v:0};sh.guides.push(g);
+    el.setPointerCapture(ev.pointerId);guideMove(g,ev);render();$('stTool').textContent='Linia pomocnicza – przeciągnij na arkusz (przyciąga do punktów i krawędzi); upuść na linijce, aby anulować';
+    el.onpointermove=e=>{guideMove(g,e);render();};el.onpointerup=e=>{el.onpointermove=null;el.onpointerup=null;if(overRuler(e)){sh.guides=sh.guides.filter(x=>x!==g);}else push();snapPt=null;render();};});});
+  RULSIG='';})();
 $('keysBtn').onclick=e=>{const k=$('keys');k.style.display=k.style.display==='block'?'none':'block';e.currentTarget.classList.toggle('on',k.style.display==='block');};
 $('snapBtn').onclick=e=>{snapOn=!snapOn;e.target.classList.toggle('on',snapOn);};
 function gridSync(){S.grid=S.grid||{on:false,step:10,snap:true};$('gridBtn').classList.toggle('on',!!S.grid.on);$('gridBtn').textContent=S.grid.on?`Siatka ${S.grid.step} mm`:'Siatka';}
@@ -2592,7 +2680,7 @@ const B32A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32enc(by){let bits=0,v=0,o='';for(const x of by){v=(v<<8)|x;bits+=8;while(bits>=5){o+=B32A[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)o+=B32A[(v<<(5-bits))&31];return o;}
 function b32dec(s){s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,v=0;const o=[];for(const ch of s){v=(v<<5)|B32A.indexOf(ch);bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;}}return new Uint8Array(o);}
 const grp=(s,n)=>s.match(new RegExp('.{1,'+n+'}','g')).join('-');
-const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.7.2';
+const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.0';
 let LIC=null,LIC_LOCK=false;
 async function machineCode(){if(NATIVE&&NATIVE.machineCode){try{const c=await NATIVE.machineCode();if(c)return c;}catch(e){}}
   let c=null;try{c=localStorage.getItem('navro-mc');}catch(e){}if(!c)c=(await idbGet('mc'))||null;
