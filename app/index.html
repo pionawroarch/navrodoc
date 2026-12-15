@@ -351,7 +351,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 
 <div id="modal"><div class="box"><div class="mh" id="mTitle"></div><div class="mb" id="mBody"></div>
   <div class="mf"><button class="btn ghost" id="mCancel">Anuluj</button><button class="btn pri" id="mOk">OK</button></div></div></div>
-<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.2</div>
+<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.3</div>
 <div class="lx">Ten program wymaga licencji. Wyślij poniższy <b>kod komputera</b> (nazwę komputera) do NAVRO. – otrzymasz klucz licencji.</div>
 <div class="lcode"><span id="licCode">…</span><button class="btn ghost" id="licCopy">Kopiuj</button></div>
 <label>Klucz licencji</label><textarea class="in" id="licKey" rows="3" placeholder="XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
@@ -361,7 +361,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 <div id="pop"></div>
 <div id="cpk"></div>
 <div id="ctx"></div>
-<div id="keys"><div class="kbd"><kbd>V</kbd>zaznaczanie<kbd>D</kbd>wymiar (Alt – równoległy)<kbd>W</kbd>wymiarowanie ciągiem<kbd>T</kbd>tekst (przeciągnij – pole tekstu)<kbd>L</kbd>etykieta<kbd>N</kbd>linia<kbd>P</kbd>polilinia<kbd>B</kbd>wypełnienie / kształt<kbd>I</kbd>pipeta i nadawanie stylu<kbd>E</kbd>gumka<kbd>C</kbd>kalibracja<kbd>F</kbd>cały arkusz<kbd>PgUp / PgDn</kbd>poprzedni / następny arkusz<kbd>Ctrl+Z / Y</kbd>cofnij / ponów<kbd>Ctrl+D</kbd>przesuń<kbd>Ctrl+E</kbd>obróć<kbd>Ctrl+M</kbd>odbij<kbd>Ctrl+Shift+D / E / M</kbd>kopiuj z przesunięciem / obrotem / odbiciem<kbd>Q</kbd>szybki obrót<kbd>← → ↑ ↓</kbd>blokada osi podczas przesuwania / rysowania<kbd>Del</kbd>usuń<kbd>Shift</kbd>kąty proste<kbd>Spacja</kbd>przesuwanie widoku<kbd>Enter</kbd>zakończ polilinię, ciąg, etykietę<kbd>Esc</kbd>przerwij</div></div>
+<div id="keys"><div class="kbd"><kbd>V</kbd>zaznaczanie<kbd>D</kbd>wymiar (Alt – równoległy)<kbd>W</kbd>wymiarowanie ciągiem<kbd>T</kbd>tekst (przeciągnij – pole tekstu)<kbd>L</kbd>etykieta<kbd>N</kbd>linia<kbd>P</kbd>polilinia<kbd>B</kbd>wypełnienie / kształt<kbd>I</kbd>pipeta i nadawanie stylu<kbd>E</kbd>gumka<kbd>C</kbd>kalibracja<kbd>F</kbd>cały arkusz<kbd>PgUp / PgDn</kbd>poprzedni / następny arkusz<kbd>Ctrl+Z / Y</kbd>cofnij / ponów<kbd>Ctrl+D</kbd>przesuń<kbd>Ctrl+E</kbd>obróć<kbd>Ctrl+M</kbd>odbij<kbd>Ctrl+Shift+D / E / M</kbd>kopiuj z przesunięciem / obrotem / odbiciem<kbd>Ctrl (w trakcie)</kbd>przełącz kopię – oryginał zostaje<kbd>Ctrl+X</kbd>wytnij (wklej na innym arkuszu Ctrl+V)<kbd>Q</kbd>szybki obrót<kbd>← → ↑ ↓</kbd>blokada osi podczas przesuwania / rysowania<kbd>Del</kbd>usuń<kbd>Shift</kbd>kąty proste<kbd>Spacja</kbd>przesuwanie widoku<kbd>Enter</kbd>zakończ polilinię, ciąg, etykietę<kbd>Esc</kbd>przerwij</div></div>
 <div id="tip"></div>
 <div id="toast"></div>
 <div id="printRoot"></div>
@@ -963,7 +963,7 @@ function scaleItem(it,o,A,sx,sy){const X=x=>A.x+(x-A.x)*sx,Y=y=>A.y+(y-A.y)*sy,P
     it.rot=(((it.rot||0)%360)+360)%360;if(Math.abs(it.rot)<1e-9||Math.abs(it.rot-360)<1e-9)delete it.rot;if(it.fx===1)delete it.fx;if(it.fy===1)delete it.fy;}}
   else if(['txt','legend','lvl','inst'].includes(it.t)&&o.x!=null&&!(it.pts)){const B=bbox(o),cx=B.x+B.w/2,cy=B.y+B.h/2;it.x=o.x+X(cx)-cx;it.y=o.y+Y(cy)-cy;}}
 /* obrót elementu o kąt deg (stopnie, w układzie ekranu) wokół punktu c; it jest odtwarzany z oryginału o */
-function rotateItem(it,o,c,deg){Object.keys(it).forEach(k=>delete it[k]);Object.assign(it,JSON.parse(JSON.stringify(o)));if(!deg)return;
+function rotateItem(it,o,c,deg){const keepId=it.id,keepG=it.grp;Object.keys(it).forEach(k=>delete it[k]);Object.assign(it,JSON.parse(JSON.stringify(o)));if(keepId)it.id=keepId;if(keepG)it.grp=keepG;else delete it.grp;if(!deg)return;
   const R=(x,y)=>{const q=rotPt({x,y},c,deg);return [q.x,q.y];},q90=Math.abs(deg/90-Math.round(deg/90))<1e-9;
   if(it.t==='shape'&&it.kind==='rect'){const P=rectPts(o).map(q=>R(q[0],q[1]));
     if(q90&&!o.rv){const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]);it.x1=Math.min(...xs);it.x2=Math.max(...xs);it.y1=Math.min(...ys);it.y2=Math.max(...ys);return;}
@@ -1183,6 +1183,8 @@ function render(){
   {const G=sh.guides||[],w=W()/z,h=H()/z,x0=view.cx-w/2,y0=view.cy-h/2;
     G.forEach((g,i)=>{const d=g.o==='h'?`M${x0} ${g.v}H${x0+w}`:`M${g.v} ${y0}V${y0+h}`;
       o+=`<path d="${d}" stroke="#00a8ff" stroke-width="${1/z}" pointer-events="none"/><path d="${d}" stroke="transparent" stroke-width="${7/z}" data-g="${i}" style="cursor:${g.o==='h'?'ns':'ew'}-resize"/>`;});}
+  {const ax=AXL||(drag&&drag.axis);let A=null;if(ax){if(OPX&&OPX.base)A=OPX.base;else if(drag&&(drag.k==='move'||drag.k==='gmove'))A=drag.start;else if(drag&&drag.anchor)A=drag.anchor;else if(draft){A=draft.a||(draft.pts&&draft.pts.length&&{x:draft.pts[draft.pts.length-1][0],y:draft.pts[draft.pts.length-1][1]});}}
+    if(A){const e=5000,col=ax==='x'?'#e53935':'#2e9e48';o+=`<path d="${ax==='x'?`M${A.x-e} ${A.y}H${A.x+e}`:`M${A.x} ${A.y-e}V${A.y+e}`}" stroke="${col}" stroke-width="${1.2/z}" stroke-dasharray="${8/z} ${4/z}" pointer-events="none"/>`;}}
   if(OPX&&OPX.base){const B=OPX.base,M=OPX.cur||B,st=`stroke="#ff7a00" stroke-width="${1.2/z}" stroke-dasharray="${5/z} ${3/z}" fill="none" pointer-events="none"`;
     if(OPX.k==='mir'){const dx=M.x-B.x,dy=M.y-B.y,L=Math.hypot(dx,dy);if(L>1e-6){const e=4000;o+=`<path d="M${B.x-dx/L*e} ${B.y-dy/L*e}L${B.x+dx/L*e} ${B.y+dy/L*e}" ${st}/>`;}}
     else if(OPX.k==='rot'){if(OPX.ref)o+=`<path d="M${OPX.ref.x} ${OPX.ref.y}L${B.x} ${B.y}L${M.x} ${M.y}" ${st}/>`;else o+=`<path d="M${B.x} ${B.y}L${M.x} ${M.y}" ${st}/>`;}
@@ -1273,7 +1275,10 @@ function chainOf(sh,d){if(d.t!=='dim')return [d.id];const A=dimAxes(d),key=o=>{c
     if(pool.some(g=>got.has(g.id)&&[U(g.x1,g.y1),U(g.x2,g.y2)].some(v=>e.some(w=>Math.abs(v-w)<0.05)))){got.add(o.id);grow=true;}});}
   return [...got];}
 /* przesuwanie z przyciąganiem geometrii: narożniki/końce przesuwanego elementu trafiają dokładnie w punkt lub linię */
-function lockSnap(origs,dx,dy,skip){let [sx,sy]=moveSnap(Array.isArray(origs)?origs:[origs],dx,dy,skip);if(drag&&drag.axis==='x')sy=0;else if(drag&&drag.axis==='y')sx=0;return [sx,sy];}
+function lockSnap(origs,dx,dy,skip,rdx,rdy){const O=Array.isArray(origs)?origs:[origs],ax=drag&&drag.axis;
+  if(ax==='x'){let [sx]=moveSnap(O,dx,rdy??0,skip);if(!snapPt){[sx]=moveSnap(O,dx,0,skip);}return [sx,0];}  // przyciąganie trwa także przy blokadzie osi
+  if(ax==='y'){let [,sy]=moveSnap(O,rdx??0,dy,skip);if(!snapPt){[,sy]=moveSnap(O,0,dy,skip);}return [0,sy];}
+  return moveSnap(O,dx,dy,skip);}
 function axisLock(ev,dx,dy){if(AXL&&drag){drag.axis=AXL;return AXL==='x'?[dx,0]:[0,dy];} // Shift: oś wybrana raz – na początku ruchu – i trzymana do końca przeciągania
   if(!(ev&&ev.shiftKey)){if(drag)drag.axis=null;return [dx,dy];}
   if(drag&&!drag.axis){if(Math.hypot(dx,dy)<3/view.z)return [0,0];drag.axis=Math.abs(dx)>=Math.abs(dy)?'x':'y';}
@@ -2051,10 +2056,10 @@ svg.addEventListener('pointermove',ev=>{
     if(drag.k==='gscale')drag.its.forEach((it,i)=>scaleItem(it,drag.orig[i],A,sx,sy));else scaleItem(drag.it,drag.orig,A,sx,sy);
     drag.moved=true;$('stTool').textContent=`Skala: ${Math.round(Math.abs(sx)*100)}% × ${Math.round(Math.abs(sy)*100)}%  (Shift – proporcjonalnie)`;render();return;}
   if(drag&&drag.k==='edge'){if(snapPt)moveEdge(drag.it,drag.orig,drag.i,p,drag.proj||drag.start);else moveEdge(drag.it,drag.orig,drag.i,toMM(ev),drag.start);drag.moved=true;render();return;}
-  if(drag&&drag.k==='gmove'){const q=toMM(ev);let [gx,gy]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);[gx,gy]=lockSnap(drag.orig,gx,gy,new Set(drag.its));drag.its.forEach((it,i)=>moveItem(it,drag.orig[i],gx,gy));drag.moved=true;render();return;}
+  if(drag&&drag.k==='gmove'){const q=toMM(ev);let [gx,gy]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);[gx,gy]=lockSnap(drag.orig,gx,gy,new Set(drag.its),q.x-drag.start.x,q.y-drag.start.y);drag.its.forEach((it,i)=>moveItem(it,drag.orig[i],gx,gy));drag.moved=true;render();return;}
   if(drag&&drag.k==='cmove'){const q=toMM(ev);const [cx,cy]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);(cur().cover||cur().board).off[drag.part]=[drag.o0[0]+cx,drag.o0[1]+cy];drag.moved=true;render();return;}
   if(draft&&draft.k==='win'){mouse=toMM(ev);render();return;}
-  if(drag&&drag.k==='move'){const q=toMM(ev);let [mx,my]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);[mx,my]=lockSnap(drag.orig,mx,my,drag.it);moveItem(drag.it,drag.orig,mx,my);drag.moved=true;render();return;}
+  if(drag&&drag.k==='move'){const q=toMM(ev);let [mx,my]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);[mx,my]=lockSnap(drag.orig,mx,my,drag.it,q.x-drag.start.x,q.y-drag.start.y);moveItem(drag.it,drag.orig,mx,my);drag.moved=true;render();return;}
   if(drag&&drag.k==='handle'){const it=drag.it,h=drag.h;drag.moved=true;if(drag.off&&!snapPt){p.x+=drag.off.x;p.y+=drag.off.y;} // uchwyt idzie dokładnie za kursorem (bez skoku o odległość kliknięcia)
     if(it.t==='vp'&&/^w\d$/.test(h)){it.warp[+h[1]]=[p.x,p.y];}
     else if(it.t==='vp'&&['nw','ne','sw','se'].includes(h)){
@@ -2187,14 +2192,14 @@ function flipItems(its,axis){if(!its.length)return;const B=unionBox(its),A={x:B.
 /* obrót: Q – ruch myszy obraca (Shift co 15°), można wpisać kąt; Enter / klik zatwierdza, Esc anuluje */
 /* Ctrl+D przesuń · Ctrl+E obróć · Ctrl+M odbij; z Shift – kopia. Punkty wskazuje się kliknięciem (z przyciąganiem), strzałki blokują oś */
 function mirrorItem(it,o,A,B){const dx=B.x-A.x,dy=B.y-A.y;if(Math.hypot(dx,dy)<1e-9)return;
-  Object.keys(it).forEach(k=>delete it[k]);Object.assign(it,JSON.parse(JSON.stringify(o)));
+  const keepId=it.id,keepG=it.grp;Object.keys(it).forEach(k=>delete it[k]);Object.assign(it,JSON.parse(JSON.stringify(o)));if(keepId)it.id=keepId;if(keepG)it.grp=keepG;else delete it.grp;
   if(Math.abs(dy)<1e-9*Math.abs(dx)||Math.abs(dy/dx)<1e-9){scaleItem(it,JSON.parse(JSON.stringify(o)),A,1,-1);return;}
   if(Math.abs(dx)<1e-9*Math.abs(dy)){scaleItem(it,JSON.parse(JSON.stringify(o)),A,-1,1);return;}
   const th=Math.atan2(dy,dx)*180/Math.PI;rotateItem(it,o,A,-th);const o1=JSON.parse(JSON.stringify(it));scaleItem(it,o1,A,1,-1);const o2=JSON.parse(JSON.stringify(it));rotateItem(it,o2,A,th);}
 const OPN={move:'Przesuń',rot:'Obróć',mir:'Odbij'};
-function startOp(k,copy){if(ROT)endRotate(false);if(OPX)opCancel();let its=opTargets(null);if(!its.length)return toast('Najpierw zaznacz element');const sh=cur();
+function startOp(k,copy){if(ROT)endRotate(false);if(OPX)opCancel();let its=opTargets(null);if(!its.length)return toast('Najpierw zaznacz element');const sh=cur(),src=its;
   if(copy){const gm={};its=its.map(o=>{const q=JSON.parse(JSON.stringify(o));q.id=nid();if(q.grp)q.grp=gm[o.grp]=gm[o.grp]||('g'+nid());sh.items.push(q);return q;});}
-  OPX={k,copy,its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),base:null,ref:null,cur:null};AXL=null;EDITID=null;opStatus();svg.style.cursor='crosshair';render();}
+  OPX={k,copy,its,src,orig:its.map(i=>JSON.parse(JSON.stringify(i))),base:null,ref:null,cur:null};AXL=null;EDITID=null;opStatus();svg.style.cursor='crosshair';render();}
 function opStatus(){if(!OPX)return;const t=OPN[OPX.k]+(OPX.copy?' (kopia)':'')+': ';
   $('stTool').textContent=t+(OPX.k==='move'?(OPX.base?'wskaż punkt docelowy':'wskaż punkt bazowy'):OPX.k==='rot'?(!OPX.base?'wskaż środek obrotu':!OPX.ref?'wskaż punkt odniesienia lub wpisz kąt':'wskaż kąt lub wpisz go'):(OPX.base?'wskaż drugi punkt osi odbicia (Shift – pion/poziom)':'wskaż pierwszy punkt osi odbicia'))+' · strzałki – blokada osi · Esc – anuluj';}
 function opApply(){const O=OPX,B=O.base,M=O.cur;if(!B||!M)return;
@@ -2212,15 +2217,30 @@ function opCancel(){const O=OPX;if(!O)return;OPX=null;AXL=null;angleBox(false);c
   svg.style.cursor='default';$('stTool').textContent='Anulowano';render();renderRight();}
 function angleBox(on){let bx=$('rotBox');if(!on){if(bx&&OPX==null&&!ROT){const ri=$('rotIn');if(ri)ri.blur();bx.style.display='none';}return;}
   if(!bx){bx=document.createElement('div');bx.id='rotBox';document.body.appendChild(bx);}const sp=mmToScreen(OPX.base);
-  bx.innerHTML=`<div class="rt">${ico('refresh')}Obrót${OPX.copy?' – kopia':''}</div><div class="rr"><input id="rotIn" class="in" type="text" inputmode="decimal" value="0"><span>°</span></div><div class="hint">Wpisz kąt (dodatni = zgodnie z ruchem wskazówek zegara, ujemny – przeciwnie) albo wskaż myszą punkt odniesienia i kąt.<br><b>Enter</b> – zatwierdź · <b>Esc</b> – anuluj</div>`;
+  bx.innerHTML=`<div class="rt">${ico('refresh')}Obrót${OPX.copy?' – kopia':''}</div><div class="rr"><input id="rotIn" class="in" type="text" inputmode="decimal" value="0"><span>°</span></div><div class="hint">Wpisz kąt (dodatni = zgodnie z ruchem wskazówek zegara, ujemny – przeciwnie. Ctrl – kopia / bez kopii) albo wskaż myszą punkt odniesienia i kąt.<br><b>Enter</b> – zatwierdź · <b>Esc</b> – anuluj</div>`;
   bx.style.display='block';bx.style.left=Math.min(innerWidth-250,sp.x+24)+'px';bx.style.top=Math.min(innerHeight-150,sp.y+24)+'px';const inp=$('rotIn');
   inp.oninput=()=>{if(!OPX)return;const v=parseFloat(inp.value.replace(',','.'));const d=isFinite(v)?v:0;OPX.deg=d;OPX.its.forEach((it,i)=>rotateItem(it,OPX.orig[i],OPX.base,d));render();};
   inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();opCommit();}else if(e.key==='Escape'){e.preventDefault();opCancel();}};setTimeout(()=>{inp.focus();inp.select();},20);}
+/* Ctrl (naciśnięty i puszczony) w trakcie przesuwania / obrotu / odbicia: przełącza kopię – oryginał zostaje na miejscu */
+function cloneSet(orig){const sh=cur(),gm={};return orig.map(o=>{const q=JSON.parse(JSON.stringify(o));q.id=nid();if(q.grp)q.grp=gm[o.grp]=gm[o.grp]||('g'+nid());sh.items.push(q);return q;});}
+function resetTo(it,o){const id=it.id;Object.keys(it).forEach(k=>delete it[k]);Object.assign(it,JSON.parse(JSON.stringify(o)));it.id=id;}
+function toggleCopy(){const sh=cur();let on=null;
+  const swap=(st,orig)=>{if(!st.copy){st.its.forEach((it,i)=>resetTo(it,orig[i]));st.src=st.its;st.its=cloneSet(orig);st.copy=true;}else{sh.items=sh.items.filter(i=>!st.its.includes(i));st.its=st.src||[];st.copy=false;}return st.copy;};
+  if(OPX){on=swap(OPX,OPX.orig);if(OPX.k==='rot'&&!OPX.ref&&OPX.deg!=null)OPX.its.forEach((it,i)=>rotateItem(it,OPX.orig[i],OPX.base,OPX.deg));else opApply();opStatus();}
+  else if(ROT){on=swap(ROT,ROT.orig);ROT.its.forEach((it,i)=>rotateItem(it,ROT.orig[i],ROT.c,ROT.deg||0));}
+  else if(drag&&(drag.k==='move'||drag.k==='gmove')){const single=drag.k==='move',st={its:single?[drag.it]:drag.its,copy:drag.copy,src:drag.src},orig=single?[drag.orig]:drag.orig;on=swap(st,orig);drag.copy=st.copy;drag.src=st.src;
+    if(single){drag.it=st.its[0];sel=drag.it.id;}else{drag.its=st.its;MSEL=st.its.map(i=>i.id);}if(lastEv)svg.dispatchEvent(new PointerEvent('pointermove',{clientX:lastEv.clientX,clientY:lastEv.clientY,shiftKey:lastEv.shiftKey,bubbles:true}));}
+  else return;
+  const bx=$('rotBox');if(bx){const t=bx.querySelector('.rt');if(t)t.lastChild.textContent=on?' Obrót – kopia':' Obrót';}
+  toast(on?'Kopia – oryginał zostaje na miejscu (Ctrl ponownie – bez kopii)':'Bez kopii – przesuwany jest oryginał');render();}
+let CTRLTAP=false;
+window.addEventListener('keydown',e=>{if(e.key==='Control'){if(!e.repeat)CTRLTAP=!!(OPX||ROT||(drag&&(drag.k==='move'||drag.k==='gmove')));}else CTRLTAP=false;},true);
+window.addEventListener('keyup',e=>{if(e.key==='Control'&&CTRLTAP){CTRLTAP=false;toggleCopy();}},true);
 let ROT=null;
 function startRotate(){const its=opTargets(null);if(!its.length)return toast('Zaznacz element do obrócenia');if(ROT)endRotate(false);
-  const B=unionBox(its),c={x:B.x+B.w/2,y:B.y+B.h/2};ROT={its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),c,a0:Math.atan2(mouse.y-c.y,mouse.x-c.x),deg:0,typed:false};
+  const B=unionBox(its),c={x:B.x+B.w/2,y:B.y+B.h/2};ROT={copy:false,src:its,its,orig:its.map(i=>JSON.parse(JSON.stringify(i))),c,a0:Math.atan2(mouse.y-c.y,mouse.x-c.x),deg:0,typed:false};
   let bx=$('rotBox');if(!bx){bx=document.createElement('div');bx.id='rotBox';document.body.appendChild(bx);}
-  const sp=mmToScreen(c);bx.innerHTML=`<div class="rt">${ico('refresh')}Obrót</div><div class="rr"><input id="rotIn" class="in" type="text" inputmode="decimal" value="0"><span>°</span></div><div class="hint">Wpisz kąt (dodatni = zgodnie z ruchem wskazówek zegara, ujemny – przeciwnie) lub obracaj myszą, Shift – co 15°.<br><b>Enter</b> – zatwierdź · <b>Esc</b> – anuluj</div>`;
+  const sp=mmToScreen(c);bx.innerHTML=`<div class="rt">${ico('refresh')}Obrót</div><div class="rr"><input id="rotIn" class="in" type="text" inputmode="decimal" value="0"><span>°</span></div><div class="hint">Wpisz kąt (dodatni = zgodnie z ruchem wskazówek zegara, ujemny – przeciwnie. Ctrl – kopia / bez kopii) lub obracaj myszą, Shift – co 15°.<br><b>Enter</b> – zatwierdź · <b>Esc</b> – anuluj</div>`;
   bx.style.display='block';bx.style.left=Math.min(innerWidth-250,sp.x+20)+'px';bx.style.top=Math.min(innerHeight-150,sp.y+20)+'px';
   const inp=$('rotIn');inp.oninput=()=>{if(!ROT)return;const v=parseFloat(inp.value.replace(',','.'));ROT.typed=true;applyRotate(isFinite(v)?v:0);};
   inp.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter'){e.preventDefault();endRotate(true);}else if(e.key==='Escape'){e.preventDefault();endRotate(false);}};
@@ -2228,7 +2248,9 @@ function startRotate(){const its=opTargets(null);if(!its.length)return toast('Za
 function applyRotate(deg){if(!ROT)return;ROT.deg=deg;ROT.its.forEach((it,i)=>rotateItem(it,ROT.orig[i],ROT.c,deg));$('stTool').textContent=`Obrót: ${(+deg.toFixed(2))}°`;render();}
 function rotateMouse(ev){if(!ROT)return;const q=toMM(ev);if(Math.hypot(q.x-ROT.c.x,q.y-ROT.c.y)<2/view.z)return;let d=(Math.atan2(q.y-ROT.c.y,q.x-ROT.c.x)-ROT.a0)*180/Math.PI;
   d=((d+540)%360)-180;d=ev.shiftKey?Math.round(d/15)*15:Math.round(d*10)/10;ROT.typed=false;const inp=$('rotIn');if(inp)inp.value=String(+d.toFixed(1));applyRotate(d);}
-function endRotate(ok){if(!ROT)return;if(!ok)ROT.its.forEach((it,i)=>rotateItem(it,ROT.orig[i],ROT.c,0));const changed=ok&&ROT.deg;ROT=null;const bx=$('rotBox');if(bx){const ri=$('rotIn');if(ri)ri.blur();bx.style.display='none';}
+function endRotate(ok){if(!ROT)return;if(!ok&&ROT.copy){const sh=cur();sh.items=sh.items.filter(i=>!ROT.its.includes(i));ROT.its=[];}
+  if(ok&&ROT.copy){const ids=ROT.its.map(i=>i.id);if(ids.length>1){MSEL=ids;sel=null;}else{MSEL=[];sel=ids[0];}}
+  if(!ok)ROT.its.forEach((it,i)=>rotateItem(it,ROT.orig[i],ROT.c,0));const changed=ok&&ROT.deg;ROT=null;const bx=$('rotBox');if(bx){const ri=$('rotIn');if(ri)ri.blur();bx.style.display='none';}
   if(changed){push();toast('Obrócono');}render();renderRight();}
 function mmToScreen(p){const pt=svg.createSVGPoint();pt.x=p.x;pt.y=p.y;const q=pt.matrixTransform(svg.getScreenCTM());return {x:q.x,y:q.y};}
 let CTXPT={x:0,y:0};
@@ -2250,14 +2272,14 @@ svg.addEventListener('contextmenu',ev=>{
   const p=toMM(ev);let f=null;for(let i=sh.items.length-1;i>=0;i--){if(hit(sh.items[i],p,6/view.z)){f=sh.items[i];break;}}
   sel=f?f.id:null;renderRight();render();
   const m=$('ctx');let h='';
-  if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="copy">${ico('copy')}Kopiuj<kbd>Ctrl+C</kbd></button><button data-c="paste">${ico('copy')}Wklej<kbd>Ctrl+V</kbd></button><button data-c="dup">${ico('copy')}Duplikuj</button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button><hr><div class="csub"><button class="cs">${ico('refresh')}Odbicie<span class="car">▸</span></button><div class="csm"><button data-c="flipv">${ico('up')}Odbij w pionie</button><button data-c="fliph">${ico('right')}Odbij w poziomie</button><button data-c="opm">${ico('refresh')}Odbij względem linii…<kbd>Ctrl+M</kbd></button></div></div><button data-c="move">${ico('right')}Przesuń…<kbd>Ctrl+D</kbd></button><button data-c="rot">${ico('refresh')}Obróć…<kbd>Q</kbd></button>`+
+  if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="cut">${ico('copy')}Wytnij<kbd>Ctrl+X</kbd></button><button data-c="copy">${ico('copy')}Kopiuj<kbd>Ctrl+C</kbd></button><button data-c="paste">${ico('copy')}Wklej<kbd>Ctrl+V</kbd></button><button data-c="dup">${ico('copy')}Duplikuj</button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button><hr><div class="csub"><button class="cs">${ico('refresh')}Odbicie<span class="car">▸</span></button><div class="csm"><button data-c="flipv">${ico('up')}Odbij w pionie</button><button data-c="fliph">${ico('right')}Odbij w poziomie</button><button data-c="opm">${ico('refresh')}Odbij względem linii…<kbd>Ctrl+M</kbd></button></div></div><button data-c="move">${ico('right')}Przesuń…<kbd>Ctrl+D</kbd></button><button data-c="rot">${ico('refresh')}Obróć…<kbd>Q</kbd></button>`+
     (f.t==='vp'?`<button data-c="uncrop">${ico('crop')}Kadr ze SketchUpa</button><button data-c="cal">${ico('cal')}Kalibruj skalę</button>`:'')+`<hr><button data-c="del">${ico('trash')}Usuń<kbd>Del</kbd></button>`;}
   else h=`<button data-c="paste">${ico('copy')}Wklej tutaj<kbd>Ctrl+V</kbd></button><hr><button data-c="fit">${ico('fit')}Pokaż cały arkusz<kbd>F</kbd></button><button data-c="dim">${ico('dim')}Wymiar<kbd>D</kbd></button><button data-c="txt">${ico('txt')}Tekst<kbd>T</kbd></button><button data-c="fill">${ico('fill')}Wypełnienie<kbd>B</kbd></button>`;
   m.innerHTML=h;m.style.display='block';
   m.style.left=Math.min(ev.clientX,innerWidth-m.offsetWidth-6)+'px';m.style.top=Math.min(ev.clientY,innerHeight-m.offsetHeight-6)+'px';
   CTXPT=p;const fT=f;m.querySelectorAll('button.cs').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open');});
   m.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{hideCtx();const c=b.dataset.c;
-    if(c==='copy'){copySel(opTargets(fT));return;}if(c==='paste'){pasteAt(CTXPT);return;}
+    if(c==='copy'){copySel(opTargets(fT));return;}if(c==='cut'){const its=opTargets(fT);if(copySel(its))cutItems(its);return;}if(c==='paste'){pasteAt(CTXPT);return;}
     if(c==='flipv'||c==='fliph'){flipItems(opTargets(fT),c==='flipv'?'v':'h');return;}
     if(c==='move'||c==='opm'){sel=fT.id;if(!MSEL.includes(fT.id))MSEL=[];startOp(c==='move'?'move':'mir',false);return;}
     if(c==='rot'){mouse=(()=>{const B=unionBox(opTargets(fT));return {x:B.x+B.w,y:B.y+B.h/2};})();if(!MSEL.includes(fT.id)){sel=fT.id;}startRotate();return;}
@@ -2282,6 +2304,7 @@ window.addEventListener('keydown',ev=>{
   if(ev.key==='PageUp'){ev.preventDefault();goSheet(S.cur-1);return;}
   if(ev.key==='PageDown'){ev.preventDefault();goSheet(S.cur+1);return;}
   if(ctrl&&k==='c'){if(copySel())ev.preventDefault();return;}
+  if(ctrl&&k==='x'){const its=opTargets(null);if(its.length&&copySel(its)){ev.preventDefault();cutItems(its);}return;}
   if(ctrl&&k==='v'&&!editing){PASTEWAIT=setTimeout(()=>{PASTEWAIT=null;pasteClip();},150);return;} // gdy przeglądarka nie wyśle zdarzenia „wklej”
   if(OPX&&ev.key==='Escape'){opCancel();return;}
   if(ev.key.startsWith('Arrow')&&!ctrl&&(OPX||draft||(drag&&['move','gmove','handle','edge','gscale'].includes(drag.k)))){ev.preventDefault();const ax=ev.key==='ArrowLeft'||ev.key==='ArrowRight'?'x':'y';AXL=AXL===ax?null:ax;if(drag&&!AXL)drag.axis=null;
@@ -2657,6 +2680,7 @@ function copySel(list){const sh=cur();const its=list||opTargets(null);if(!its.le
   try{localStorage.setItem('navro-clip',JSON.stringify(CLIP));localStorage.setItem('navro-clip-mark',CLIPMARK);}catch(e){}
   try{navigator.clipboard.writeText(CLIPMARK).then(()=>{CLIPPREF=false;},()=>{});}catch(e){}
   toast('Skopiowano: '+CLIP.length+' – wklej Ctrl+V (także na innym arkuszu)');return true;}
+function cutItems(its){const sh=cur();sh.items=sh.items.filter(i=>!its.includes(i));sel=null;MSEL=[];EDITID=null;push();renderAll();toast('Wycięto: '+its.length+' – przejdź na inny arkusz i wklej Ctrl+V');}
 function pasteAt(pt){if(!CLIP||!CLIP.length){try{CLIP=JSON.parse(localStorage.getItem('navro-clip')||'null');}catch(e){}}if(!CLIP||!CLIP.length)return toast('Schowek jest pusty – najpierw skopiuj element');
   const B=unionBox(CLIP),dx=pt.x-(B.x+B.w/2),dy=pt.y-(B.y+B.h/2);const sh=cur(),gm={};
   const its=CLIP.map(o=>{const q=JSON.parse(JSON.stringify(o));q.id=nid();if(q.grp)q.grp=gm[o.grp]=gm[o.grp]||('g'+nid());moveItem(q,JSON.parse(JSON.stringify(q)),dx,dy);sh.items.push(q);return q;});
@@ -2701,7 +2725,7 @@ const B32A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32enc(by){let bits=0,v=0,o='';for(const x of by){v=(v<<8)|x;bits+=8;while(bits>=5){o+=B32A[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)o+=B32A[(v<<(5-bits))&31];return o;}
 function b32dec(s){s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,v=0;const o=[];for(const ch of s){v=(v<<5)|B32A.indexOf(ch);bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;}}return new Uint8Array(o);}
 const grp=(s,n)=>s.match(new RegExp('.{1,'+n+'}','g')).join('-');
-const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.2';
+const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.3';
 let LIC=null,LIC_LOCK=false;
 async function machineCode(){if(NATIVE&&NATIVE.machineCode){try{const c=await NATIVE.machineCode();if(c)return c;}catch(e){}}
   let c=null;try{c=localStorage.getItem('navro-mc');}catch(e){}if(!c)c=(await idbGet('mc'))||null;
