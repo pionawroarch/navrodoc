@@ -224,7 +224,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 #lic .lfoot{font-size:10.5px;color:var(--m);margin-top:16px;line-height:1.45}
 #cbox .pplist{max-height:46vh;overflow:auto;border:1px solid var(--line2);border-radius:10px;margin:10px 0}
 #cbox .pp{display:flex;align-items:center;gap:10px;padding:8px 12px;border-bottom:1px solid var(--line);cursor:pointer;color:var(--t)}#cbox .pp:last-child{border-bottom:0}#cbox .pp:hover{background:#222}
-#cbox .pp input{accent-color:#fff;width:15px;height:15px}#cbox .pn{width:28px;flex:none;text-align:right;color:var(--m);font-variant-numeric:tabular-nums}#cbox .pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbox .pf{font-size:11px;color:var(--m)}
+#cbox .pp input[type=checkbox]{width:18px;height:18px;border-radius:4px;background:#1a1a1a;border:1.5px solid #6a6a6a;flex:none}#cbox .pp input[type=checkbox]::before{display:none}#cbox .pp input[type=checkbox]:checked{background:#d8c3a5;border-color:#d8c3a5;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M4 9.3l3.2 3.2L14 5.6' fill='none' stroke='%23111' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:100%}#cbox .pn{width:28px;flex:none;text-align:right;color:var(--m);font-variant-numeric:tabular-nums}#cbox .pt{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#cbox .pf{font-size:11px;color:var(--m)}
 #cbox .ppbar{display:flex;align-items:center;gap:8px}#cbox .ppbar .btn{height:28px;font-size:12px}#cbox #ppCnt{margin-left:auto;font-size:12px;color:var(--m)}
 #cbox .pprng{display:flex;align-items:center;gap:10px}#cbox .pprng label{font-size:12px;color:var(--m);white-space:nowrap}#cbox .pprng .in{flex:1}
 #cbox{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:60}
@@ -351,7 +351,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 
 <div id="modal"><div class="box"><div class="mh" id="mTitle"></div><div class="mb" id="mBody"></div>
   <div class="mf"><button class="btn ghost" id="mCancel">Anuluj</button><button class="btn pri" id="mOk">OK</button></div></div></div>
-<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.3</div>
+<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.4</div>
 <div class="lx">Ten program wymaga licencji. Wyślij poniższy <b>kod komputera</b> (nazwę komputera) do NAVRO. – otrzymasz klucz licencji.</div>
 <div class="lcode"><span id="licCode">…</span><button class="btn ghost" id="licCopy">Kopiuj</button></div>
 <label>Klucz licencji</label><textarea class="in" id="licKey" rows="3" placeholder="XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
@@ -852,7 +852,8 @@ function itemSvg(it,embed,P){
     const [a0,a1]=[P2[0],P2[1]],ang=Math.atan2(a0[1]-a1[1],a0[0]-a1[0]),hl=1.8*AF;
     const p1=[a0[0]-hl*Math.cos(ang-.3),a0[1]-hl*Math.sin(ang-.3)],p2=[a0[0]-hl*Math.cos(ang+.3),a0[1]-hl*Math.sin(ang+.3)];
     const T=leadTextPos(it),tx=hideTxt?{svg:''}:textSvg(it,T.x,T.y,T.al);
-    return `<g stroke="${col}" stroke-width="${pen}" fill="none"><polyline points="${P2.map(p=>p.join(',')).join(' ')}"/></g><polygon points="${a0} ${p1} ${p2}" fill="${col}"/><circle cx="${it.x2}" cy="${it.y2}" r="${0.55*AF}" fill="${col}"/>`+tx.svg;}
+    const bs=hl*Math.cos(.3)*0.92,L0=Math.hypot(a1[0]-a0[0],a1[1]-a0[1]),PL=P2.slice();if(L0>bs)PL[0]=[a0[0]-bs*Math.cos(ang),a0[1]-bs*Math.sin(ang)]; // linia kończy się u nasady grotu
+    return `<g stroke="${col}" stroke-width="${pen}" fill="none"><polyline points="${PL.map(p=>p.join(',')).join(' ')}"/></g><polygon points="${a0} ${p1} ${p2}" fill="${col}"/><circle cx="${it.x2}" cy="${it.y2}" r="${0.55*AF}" fill="${col}"/>`+tx.svg;}
   case 'lvl':
     return `<g stroke="#000" stroke-width="0.25" fill="none"><polygon points="${it.x},${it.y} ${it.x-2.2},${it.y-3.8} ${it.x+2.2},${it.y-3.8}"/><line x1="${it.x}" y1="${it.y}" x2="${it.x+16}" y2="${it.y}"/></g>`+
       `<text x="${it.x+3}" y="${it.y-1}" font-size="3.2" font-family="${FONT}" fill="#000">${esc(it.text)}</text>`;
@@ -1024,7 +1025,8 @@ function hit(it,p,tol){
   if(it.t==='shape'){if(it.closed&&it.fill&&inPoly(p,it.pts))return true;const n=it.pts.length,m=it.closed?n:n-1;for(let i=0;i<m;i++)if(distSeg(p,P2O(it.pts[i]),P2O(it.pts[(i+1)%n]))<tol)return true;return false;}
   if(it.t==='dim'){const g=dimGeom(it),mx=(g.a.x+g.b.x)/2,my=(g.a.y+g.b.y)/2,fs=(it.size||2.5)*AF;return distSeg(p,g.a,g.b)<tol||Math.hypot(p.x-mx,p.y-my)<fs*1.2&&distSeg(p,g.a,g.b)<fs*1.4;}
   if(it.t==='txt'){const L=textLayout(it),q=rotPt(p,{x:it.x,y:it.y},-(it.rot||0));const e=Math.min(tol,0.4);return q.x>=it.x-e&&q.x<=it.x+L.W+e&&q.y>=it.y-e&&q.y<=it.y+L.H+e;}
-  if(it.t==='lead'){const P2=leadPath(it);for(let i=0;i<P2.length-1;i++)if(distSeg(p,P2O(P2[i]),P2O(P2[i+1]))<tol)return true;}
+  if(it.t==='lead'){const P2=leadPath(it);for(let i=0;i<P2.length-1;i++)if(distSeg(p,P2O(P2[i]),P2O(P2[i+1]))<tol)return true;
+    if(Math.hypot(p.x-P2[0][0],p.y-P2[0][1])<1.8*AF+tol)return true;if(it.text){const T=leadTextPos(it),e=Math.min(tol,0.5);return p.x>=T.x-e&&p.x<=T.x+T.L.W+e&&p.y>=T.y-e&&p.y<=T.y+T.L.H+e;}return false;}
   const b=bbox(it);return p.x>=b.x&&p.x<=b.x+b.w&&p.y>=b.y&&p.y<=b.y+b.h;
 }
 function moveItem(it,o,dx,dy){
@@ -1036,7 +1038,7 @@ function snapPoints(sh,skip){
     if(it.t==='vp'){if(it.warp){pts.push(...it.warp);return;}if(vpXf(it)){const C=vpCorners(it);pts.push(...C,[(C[0][0]+C[2][0])/2,(C[0][1]+C[2][1])/2]);return;}const r=vpRect(it);pts.push([r.x,r.y],[r.x+r.w,r.y],[r.x,r.y+r.h],[r.x+r.w,r.y+r.h],[r.x+r.w/2,r.y+r.h/2]);}
     else if(it.t==='line'||it.t==='rect'||it.t==='lead'){pts.push([it.x1,it.y1],[it.x2,it.y2]);if(it.t==='rect')pts.push([it.x1,it.y2],[it.x2,it.y1]);}
     else if(it.t==='shape'){if(it.kind==='rect')pts.push([it.x1,it.y1],[it.x2,it.y2],[it.x1,it.y2],[it.x2,it.y1]);else if(it.kind==='circle')pts.push([it.cx,it.cy],[it.cx+it.r,it.cy],[it.cx-it.r,it.cy],[it.cx,it.cy+it.r],[it.cx,it.cy-it.r]);else pts.push(...it.pts);}
-    else if(it.t==='dim'){pts.push([it.x1,it.y1],[it.x2,it.y2]);}});
+    else if(it.t==='dim'){const g=dimGeom(it);pts.push([it.x1,it.y1],[it.x2,it.y2],[g.a.x,g.a.y],[g.b.x,g.b.y]);}});
   const i=inner(sh);pts.push([i.x,i.y],[i.x+i.w,i.y],[i.x,i.y+i.h],[i.x+i.w,i.y+i.h]);
   if(draft&&draft.pts)pts.push(...draft.pts);
   return pts;
@@ -1798,6 +1800,7 @@ function pointer(ev){lastEv=ev;const sh=cur();if(!sh)return{x:0,y:0};let p=doSna
     if(Math.abs(ang-90)<15)p={x:a.x,y:p.y};else if(ang<15||ang>165)p={x:p.x,y:a.y};}
   if(a&&draft.k==='lpts'&&snapPt){const dx=Math.abs(p.x-a.x),dy=Math.abs(p.y-a.y);if(dx<dy*0.27)p={x:a.x,y:p.y};}
   {const anc=a||(drag&&drag.anchor)||(OPX&&OPX.base);if(AXL&&anc)p=AXL==='x'?{x:p.x,y:anc.y}:{x:anc.x,y:p.y};}
+  if(drag&&drag.k==='handle'&&ev.shiftKey&&drag.anchor&&drag.it&&['lead','line','inst','dim'].includes(drag.it.t)&&!/^(off|lsz|bw)$/.test(drag.h)){const [dx,dy]=axisLock(ev,p.x-drag.anchor.x,p.y-drag.anchor.y);p={x:drag.anchor.x+dx,y:drag.anchor.y+dy};} // Shift – punkt w osi
   mouse=p;return p;}
 function sheetMainScale(sh){const v=sh.items.find(i=>i.t==='vp'&&i.scale);return v?v.scale:null;}
 function drawScale(sh,p){const d=TS.drawSc||'auto';if(d==='paper')return null;if(d!=='auto')return +d;return scaleAt(sh,p)||sheetMainScale(sh);}
@@ -2725,7 +2728,7 @@ const B32A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32enc(by){let bits=0,v=0,o='';for(const x of by){v=(v<<8)|x;bits+=8;while(bits>=5){o+=B32A[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)o+=B32A[(v<<(5-bits))&31];return o;}
 function b32dec(s){s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,v=0;const o=[];for(const ch of s){v=(v<<5)|B32A.indexOf(ch);bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;}}return new Uint8Array(o);}
 const grp=(s,n)=>s.match(new RegExp('.{1,'+n+'}','g')).join('-');
-const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.3';
+const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.4';
 let LIC=null,LIC_LOCK=false;
 async function machineCode(){if(NATIVE&&NATIVE.machineCode){try{const c=await NATIVE.machineCode();if(c)return c;}catch(e){}}
   let c=null;try{c=localStorage.getItem('navro-mc');}catch(e){}if(!c)c=(await idbGet('mc'))||null;
