@@ -351,7 +351,7 @@ h4.sub{font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppe
 
 <div id="modal"><div class="box"><div class="mh" id="mTitle"></div><div class="mb" id="mBody"></div>
   <div class="mf"><button class="btn ghost" id="mCancel">Anuluj</button><button class="btn pri" id="mOk">OK</button></div></div></div>
-<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.4</div>
+<div id="lic"><div class="lbox"><div class="lmark">n.</div><div class="lt">Aktywacja programu</div><div class="ls">navro. dokumentacja · wersja 1.8.5</div>
 <div class="lx">Ten program wymaga licencji. Wyślij poniższy <b>kod komputera</b> (nazwę komputera) do NAVRO. – otrzymasz klucz licencji.</div>
 <div class="lcode"><span id="licCode">…</span><button class="btn ghost" id="licCopy">Kopiuj</button></div>
 <label>Klucz licencji</label><textarea class="in" id="licKey" rows="3" placeholder="XXXXXX-XXXXXX-…" spellcheck="false"></textarea>
@@ -864,7 +864,7 @@ function itemSvg(it,embed,P){
     const mark=p=>L2({x:p.x-g.nx*tk,y:p.y-g.ny*tk},{x:p.x+g.nx*tk,y:p.y+g.ny*tk})+L2({x:p.x-(g.ux+g.nx)*sl,y:p.y-(g.uy+g.ny)*sl},{x:p.x+(g.ux+g.nx)*sl,y:p.y+(g.uy+g.ny)*sl});
     const mx=(g.a.x+g.b.x)/2,my=(g.a.y+g.b.y)/2,fs=(it.size||2.5)*AF,fam=it.font||'Arial';
     return `<g stroke="${col}" stroke-width="${pen}" fill="none" stroke-linecap="round">${L2({x:g.a.x-g.ux*sgn*ov,y:g.a.y-g.uy*sgn*ov},{x:g.b.x+g.ux*sgn*ov,y:g.b.y+g.uy*sgn*ov})}${mark(g.a)}${mark(g.b)}</g>`+
-      `<text transform="translate(${mx},${my}) rotate(${g.ang})" x="0" y="${-(fs*0.45)}" text-anchor="middle" font-size="${fs}" font-family="${famCss(fam)}" fill="${col}">${esc(g.text)}</text>`;}
+      (it.noVal?'':`<text transform="translate(${mx},${my}) rotate(${g.ang})" x="0" y="${-(fs*0.45)}" text-anchor="middle" font-size="${fs}" font-family="${famCss(fam)}" fill="${col}">${esc(g.text)}</text>`);}
   }
   return '';
 }
@@ -1032,6 +1032,12 @@ function hit(it,p,tol){
 function moveItem(it,o,dx,dy){
   ['x','x1','x2','cx'].forEach(k=>{if(k in o&&typeof o[k]==='number')it[k]=o[k]+dx;});['y','y1','y2','cy'].forEach(k=>{if(k in o&&typeof o[k]==='number')it[k]=o[k]+dy;});
   if(o.warp)it.warp=o.warp.map(q=>[q[0]+dx,q[1]+dy]);if(o.pts)it.pts=o.pts.map(q=>[q[0]+dx,q[1]+dy]);}
+/* przesuwanie opisu (etykiety): grot zostaje, przesuwa się koniec z podpisem – półka / linia się wydłuża */
+function moveLeadText(it,o,dx,dy){if(o.pts&&o.pts.length>=2){const P=o.pts.map(q=>q.slice()),n=P.length;const shelf=n>2&&Math.abs(P[n-2][1]-P[n-1][1])<1e-6;P[n-1]=[P[n-1][0]+dx,P[n-1][1]+dy];if(shelf)P[n-2]=[P[n-2][0],P[n-2][1]+dy];
+    it.pts=P;it.x1=P[0][0];it.y1=P[0][1];it.x2=P[n-1][0];it.y2=P[n-1][1];return;}
+  it.x1=o.x1;it.y1=o.y1;it.x2=o.x2+dx;it.y2=o.y2+dy;}
+const leadOnly=its=>its.length&&its.every(i=>i.t==='lead');
+const leadRefs=origs=>origs.map(o=>({t:'line',x1:o.x2,y1:o.y2,x2:o.x2,y2:o.y2}));
 function snapPoints(sh,skip){
   const pts=[];
   sh.items.forEach(it=>{if(SKP(skip,it))return;
@@ -1446,6 +1452,7 @@ function renderRight(){
       }
       if(it.t==='lvl')h+=row('Wartość',`<input class="in" data-p="text" value="${esc(it.text)}">`);
       if(it.t==='dim'){const g=dimGeom(it);
+        h+=`<label class="chk" style="display:flex;align-items:center;gap:8px;margin-bottom:10px"><input type="checkbox" id="dimNoVal" ${it.noVal?'checked':''}> Ukryj wartość (zostaw linię wymiarową)</label>`;
         h+=`<div class="big" style="margin-bottom:12px">${esc(fmtLen(g.model))} <span style="color:var(--m);font:400 13px var(--ui)">${S.unit}</span></div>`;
         h+=row('Kierunek',`<select data-p="dir"><option value="h" ${it.dir==='h'?'selected':''}>poziomy</option><option value="v" ${it.dir==='v'?'selected':''}>pionowy</option><option value="a" ${(it.dir||'a')==='a'?'selected':''}>równoległy</option>${it.dir==='f'?'<option value="f" selected>stały kąt (ciąg)</option>':''}</select>`)+row('Skala 1 :',`<input class="in" type="number" data-p="sc" value="${it.sc||1}">`)+row('Tekst własny',`<input class="in" data-p="text" placeholder="automatycznie" value="${esc(it.text||'')}">`)+row('Wys. tekstu [mm]',`<input class="in" type="number" step="0.25" data-p="size" value="${it.size||2.5}">`)+row('Grubość linii',penSel('pen',it.pen||0.18));}
       const vs=it.sc||scaleAt(sh,{x:(bbox(it).x+bbox(it).w/2),y:(bbox(it).y+bbox(it).h/2)});const ru=vs?S.unit:'mm',rv=mm=>vs?fmtLen(mm*vs):mm.toFixed(1);
@@ -1523,6 +1530,7 @@ function renderRight(){
     i.addEventListener('input',apply);i.addEventListener('change',()=>{apply();push();if(['scale','sc','dir','closed','lstyle','elbow'].includes(i.dataset.p))renderRight();});});
   if($('bGrp'))$('bGrp').onclick=()=>{const g='g'+nid();sh.items.forEach(i=>{if(MSEL.includes(i.id))i.grp=g;});push();render();renderRight();toast('Zgrupowano');};
   if($('bUngrp'))$('bUngrp').onclick=()=>{sh.items.forEach(i=>{if(MSEL.includes(i.id))delete i.grp;});push();render();renderRight();toast('Rozgrupowano');};
+  if($('dimNoVal'))$('dimNoVal').onchange=e=>{const ids=MSEL.length?MSEL:[sel];sh.items.forEach(i=>{if(ids.includes(i.id)&&i.t==='dim'){if(e.target.checked)i.noVal=true;else delete i.noVal;}});push();render();};
   const shTargets=()=>MSEL.length>1?sh.items.filter(x=>MSEL.includes(x.id)&&x.t==='shape'):[sh.items.find(x=>x.id===sel)].filter(Boolean);
   el.querySelectorAll('[data-tr]').forEach(i=>{const ap=()=>{const v=Math.max(0,Math.min(95,+i.value||0));shTargets().forEach(t=>t.op=100-v);render();};i.addEventListener('input',ap);i.addEventListener('change',()=>{ap();push();});});
   if($('hatchBtn'))$('hatchBtn').onclick=e=>{const ts=shTargets();hatchPick(e.currentTarget,ts[0]&&ts[0].hatch||'none',k=>{ts.forEach(t=>{t.hatch=k;if(k!=='none'&&!t.hatchColor)t.hatchColor='#1b1b1a';});push();render();renderRight();});};
@@ -1799,6 +1807,7 @@ function pointer(ev){lastEv=ev;const sh=cur();if(!sh)return{x:0,y:0};let p=doSna
   if(a&&draft.k==='lpts'&&!snapPt){const dx=p.x-a.x,dy=p.y-a.y,ang=Math.abs(Math.atan2(dy,dx)*180/Math.PI); // etykieta: automatyczny pion / poziom
     if(Math.abs(ang-90)<15)p={x:a.x,y:p.y};else if(ang<15||ang>165)p={x:p.x,y:a.y};}
   if(a&&draft.k==='lpts'&&snapPt){const dx=Math.abs(p.x-a.x),dy=Math.abs(p.y-a.y);if(dx<dy*0.27)p={x:a.x,y:p.y};}
+  if(drag&&drag.k==='handle'&&drag.off&&!snapPt&&!/^s\d$/.test(drag.h)){p={x:p.x+drag.off.x,y:p.y+drag.off.y};} // uchwyt idzie dokładnie za kursorem
   {const anc=a||(drag&&drag.anchor)||(OPX&&OPX.base);if(AXL&&anc)p=AXL==='x'?{x:p.x,y:anc.y}:{x:anc.x,y:p.y};}
   if(drag&&drag.k==='handle'&&ev.shiftKey&&drag.anchor&&drag.it&&['lead','line','inst','dim'].includes(drag.it.t)&&!/^(off|lsz|bw)$/.test(drag.h)){const [dx,dy]=axisLock(ev,p.x-drag.anchor.x,p.y-drag.anchor.y);p={x:drag.anchor.x+dx,y:drag.anchor.y+dy};} // Shift – punkt w osi
   mouse=p;return p;}
@@ -1942,7 +1951,7 @@ svg.addEventListener('pointerdown',ev=>{
       if(hi.t==='shape'&&h[0]==='v'&&ev.altKey){removeVertex(hi,+h.slice(1));return;}
       if(hi.t==='shape'&&h[0]==='m'){const i=+h.slice(1);if(hi.kind==='rect'){hi.pts=rectPts(hi);hi.kind='poly';hi.closed=true;['x1','y1','x2','y2'].forEach(k=>delete hi[k]);}
         const n=hi.pts.length,a=hi.pts[i],b2=hi.pts[(i+1)%n];hi.pts.splice(i+1,0,[(a[0]+b2[0])/2,(a[1]+b2[1])/2]);h='v'+(i+1);}
-      {const hp=handlesFor(hi).find(x=>x.k===h);drag={k:'handle',h,it:hi,orig:JSON.parse(JSON.stringify(hi)),moved:false,anchor:raw,off:hp&&!hp.add?{x:hp.x-raw.x,y:hp.y-raw.y}:null};}
+      {const hp=handlesFor(hi).find(x=>x.k===h);drag={k:'handle',h,it:hi,orig:JSON.parse(JSON.stringify(hi)),moved:false,anchor:hp?{x:hp.x,y:hp.y}:raw,off:hp&&!hp.add?{x:hp.x-raw.x,y:hp.y-raw.y}:null};}
       if(hi.t==='dim'&&(h==='da'||h==='db')){const px=h==='da'?hi.x1:hi.x2,py=h==='da'?hi.y1:hi.y2,gc=dimGeom(hi).c;
         drag.links=sh.items.filter(o=>o!==hi&&o.t==='dim'&&Math.abs(dimGeom(o).c-gc)<0.05).flatMap(o=>[['1',o],['2',o]].filter(([k,o2])=>Math.hypot(o2['x'+k]-px,o2['y'+k]-py)<0.05).map(([k,o2])=>({o:o2,k,c:dimGeom(o2).c})));}
       svg.setPointerCapture(ev.pointerId);return;}
@@ -2059,11 +2068,11 @@ svg.addEventListener('pointermove',ev=>{
     if(drag.k==='gscale')drag.its.forEach((it,i)=>scaleItem(it,drag.orig[i],A,sx,sy));else scaleItem(drag.it,drag.orig,A,sx,sy);
     drag.moved=true;$('stTool').textContent=`Skala: ${Math.round(Math.abs(sx)*100)}% × ${Math.round(Math.abs(sy)*100)}%  (Shift – proporcjonalnie)`;render();return;}
   if(drag&&drag.k==='edge'){if(snapPt)moveEdge(drag.it,drag.orig,drag.i,p,drag.proj||drag.start);else moveEdge(drag.it,drag.orig,drag.i,toMM(ev),drag.start);drag.moved=true;render();return;}
-  if(drag&&drag.k==='gmove'){const q=toMM(ev);let [gx,gy]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);[gx,gy]=lockSnap(drag.orig,gx,gy,new Set(drag.its),q.x-drag.start.x,q.y-drag.start.y);drag.its.forEach((it,i)=>moveItem(it,drag.orig[i],gx,gy));drag.moved=true;render();return;}
+  if(drag&&drag.k==='gmove'){const q=toMM(ev);let [gx,gy]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);const LO=leadOnly(drag.its);[gx,gy]=lockSnap(LO?leadRefs(drag.orig):drag.orig,gx,gy,new Set(drag.its),q.x-drag.start.x,q.y-drag.start.y);drag.its.forEach((it,i)=>LO?moveLeadText(it,drag.orig[i],gx,gy):moveItem(it,drag.orig[i],gx,gy));drag.moved=true;render();return;}
   if(drag&&drag.k==='cmove'){const q=toMM(ev);const [cx,cy]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);(cur().cover||cur().board).off[drag.part]=[drag.o0[0]+cx,drag.o0[1]+cy];drag.moved=true;render();return;}
   if(draft&&draft.k==='win'){mouse=toMM(ev);render();return;}
-  if(drag&&drag.k==='move'){const q=toMM(ev);let [mx,my]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);[mx,my]=lockSnap(drag.orig,mx,my,drag.it,q.x-drag.start.x,q.y-drag.start.y);moveItem(drag.it,drag.orig,mx,my);drag.moved=true;render();return;}
-  if(drag&&drag.k==='handle'){const it=drag.it,h=drag.h;drag.moved=true;if(drag.off&&!snapPt){p.x+=drag.off.x;p.y+=drag.off.y;} // uchwyt idzie dokładnie za kursorem (bez skoku o odległość kliknięcia)
+  if(drag&&drag.k==='move'){const q=toMM(ev);let [mx,my]=axisLock(ev,q.x-drag.start.x,q.y-drag.start.y);const LO=drag.it.t==='lead';[mx,my]=lockSnap(LO?leadRefs([drag.orig]):drag.orig,mx,my,drag.it,q.x-drag.start.x,q.y-drag.start.y);if(LO)moveLeadText(drag.it,drag.orig,mx,my);else moveItem(drag.it,drag.orig,mx,my);drag.moved=true;render();return;}
+  if(drag&&drag.k==='handle'){const it=drag.it,h=drag.h;drag.moved=true; // uchwyt idzie dokładnie za kursorem (bez skoku o odległość kliknięcia)
     if(it.t==='vp'&&/^w\d$/.test(h)){it.warp[+h[1]]=[p.x,p.y];}
     else if(it.t==='vp'&&['nw','ne','sw','se'].includes(h)){
       const o=drag.orig,r0=vpRect(o),c=o.crop;
@@ -2276,12 +2285,13 @@ svg.addEventListener('contextmenu',ev=>{
   sel=f?f.id:null;renderRight();render();
   const m=$('ctx');let h='';
   if(f){h=(f.t==='txt'||f.t==='lead'?`<button data-c="edit">${ico('txt')}Edytuj tekst</button>`:'')+`<button data-c="cut">${ico('copy')}Wytnij<kbd>Ctrl+X</kbd></button><button data-c="copy">${ico('copy')}Kopiuj<kbd>Ctrl+C</kbd></button><button data-c="paste">${ico('copy')}Wklej<kbd>Ctrl+V</kbd></button><button data-c="dup">${ico('copy')}Duplikuj</button><button data-c="up">${ico('up')}Na wierzch</button><button data-c="down">${ico('down')}Pod spód</button><hr><div class="csub"><button class="cs">${ico('refresh')}Odbicie<span class="car">▸</span></button><div class="csm"><button data-c="flipv">${ico('up')}Odbij w pionie</button><button data-c="fliph">${ico('right')}Odbij w poziomie</button><button data-c="opm">${ico('refresh')}Odbij względem linii…<kbd>Ctrl+M</kbd></button></div></div><button data-c="move">${ico('right')}Przesuń…<kbd>Ctrl+D</kbd></button><button data-c="rot">${ico('refresh')}Obróć…<kbd>Q</kbd></button>`+
-    (f.t==='vp'?`<button data-c="uncrop">${ico('crop')}Kadr ze SketchUpa</button><button data-c="cal">${ico('cal')}Kalibruj skalę</button>`:'')+`<hr><button data-c="del">${ico('trash')}Usuń<kbd>Del</kbd></button>`;}
+    (f.t==='dim'?`<hr><button data-c="dimrm">${ico('trash')}Usuń wymiar, zostaw linię</button><button data-c="dimval">${ico('dim')}${f.noVal?'Pokaż':'Ukryj'} wartość</button>`:'')+(f.t==='vp'?`<button data-c="uncrop">${ico('crop')}Kadr ze SketchUpa</button><button data-c="cal">${ico('cal')}Kalibruj skalę</button>`:'')+`<hr><button data-c="del">${ico('trash')}Usuń<kbd>Del</kbd></button>`;}
   else h=`<button data-c="paste">${ico('copy')}Wklej tutaj<kbd>Ctrl+V</kbd></button><hr><button data-c="fit">${ico('fit')}Pokaż cały arkusz<kbd>F</kbd></button><button data-c="dim">${ico('dim')}Wymiar<kbd>D</kbd></button><button data-c="txt">${ico('txt')}Tekst<kbd>T</kbd></button><button data-c="fill">${ico('fill')}Wypełnienie<kbd>B</kbd></button>`;
   m.innerHTML=h;m.style.display='block';
   m.style.left=Math.min(ev.clientX,innerWidth-m.offsetWidth-6)+'px';m.style.top=Math.min(ev.clientY,innerHeight-m.offsetHeight-6)+'px';
   CTXPT=p;const fT=f;m.querySelectorAll('button.cs').forEach(b=>b.onclick=e=>{e.stopPropagation();b.parentNode.classList.toggle('open');});
   m.querySelectorAll('button[data-c]').forEach(b=>b.onclick=()=>{hideCtx();const c=b.dataset.c;
+    if(c==='dimval'){if(fT.noVal)delete fT.noVal;else fT.noVal=true;push();render();renderRight();return;}if(c==='dimrm'){dimRemoveKeep(fT);return;}
     if(c==='copy'){copySel(opTargets(fT));return;}if(c==='cut'){const its=opTargets(fT);if(copySel(its))cutItems(its);return;}if(c==='paste'){pasteAt(CTXPT);return;}
     if(c==='flipv'||c==='fliph'){flipItems(opTargets(fT),c==='flipv'?'v':'h');return;}
     if(c==='move'||c==='opm'){sel=fT.id;if(!MSEL.includes(fT.id))MSEL=[];startOp(c==='move'?'move':'mir',false);return;}
@@ -2683,6 +2693,12 @@ function copySel(list){const sh=cur();const its=list||opTargets(null);if(!its.le
   try{localStorage.setItem('navro-clip',JSON.stringify(CLIP));localStorage.setItem('navro-clip-mark',CLIPMARK);}catch(e){}
   try{navigator.clipboard.writeText(CLIPMARK).then(()=>{CLIPPREF=false;},()=>{});}catch(e){}
   toast('Skopiowano: '+CLIP.length+' – wklej Ctrl+V (także na innym arkuszu)');return true;}
+/* usuń odcinek wymiaru, ale zostaw linię: sąsiedni wymiar z łańcucha przejmuje jego długość (znika znacznik między nimi); bez sąsiada – zostaje sama linia bez wartości */
+function dimRemoveKeep(d){const sh=cur(),gc=dimGeom(d).c,E=[[d.x1,d.y1],[d.x2,d.y2]];let best=null;
+  sh.items.forEach(o=>{if(o===d||o.t!=='dim'||Math.abs(dimGeom(o).c-gc)>0.05)return;[1,2].forEach(k=>E.forEach((e,ei)=>{if(Math.hypot(o['x'+k]-e[0],o['y'+k]-e[1])<0.05&&!best)best={o,k,ei};}));});
+  if(!best){d.noVal=true;push();render();renderRight();toast('Wartość ukryta – linia wymiarowa została');return;}
+  const {o,k,ei}=best,far=E[1-ei],c0=dimGeom(o).c;if(o.dir==='a'){const x=dimAxes(o);o.dir='f';o.ux=x.ux;o.uy=x.uy;}o['x'+k]=far[0];o['y'+k]=far[1];const a3=dimAxes(o);o.off=c0-(o.x1*a3.nx+o.y1*a3.ny);if(o.text)delete o.text;
+  sh.items=sh.items.filter(i=>i!==d);sel=o.id;MSEL=[];push();render();renderRight();toast('Usunięto wymiar – linia ciągnie się dalej');}
 function cutItems(its){const sh=cur();sh.items=sh.items.filter(i=>!its.includes(i));sel=null;MSEL=[];EDITID=null;push();renderAll();toast('Wycięto: '+its.length+' – przejdź na inny arkusz i wklej Ctrl+V');}
 function pasteAt(pt){if(!CLIP||!CLIP.length){try{CLIP=JSON.parse(localStorage.getItem('navro-clip')||'null');}catch(e){}}if(!CLIP||!CLIP.length)return toast('Schowek jest pusty – najpierw skopiuj element');
   const B=unionBox(CLIP),dx=pt.x-(B.x+B.w/2),dy=pt.y-(B.y+B.h/2);const sh=cur(),gm={};
@@ -2728,7 +2744,7 @@ const B32A='ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
 function b32enc(by){let bits=0,v=0,o='';for(const x of by){v=(v<<8)|x;bits+=8;while(bits>=5){o+=B32A[(v>>>(bits-5))&31];bits-=5;}}if(bits>0)o+=B32A[(v<<(5-bits))&31];return o;}
 function b32dec(s){s=s.toUpperCase().replace(/[^A-Z2-7]/g,'');let bits=0,v=0;const o=[];for(const ch of s){v=(v<<5)|B32A.indexOf(ch);bits+=5;if(bits>=8){o.push((v>>>(bits-8))&255);bits-=8;}}return new Uint8Array(o);}
 const grp=(s,n)=>s.match(new RegExp('.{1,'+n+'}','g')).join('-');
-const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.4';
+const LIC_EPOCH=Date.UTC(2025,0,1),APPVER='1.8.5';
 let LIC=null,LIC_LOCK=false;
 async function machineCode(){if(NATIVE&&NATIVE.machineCode){try{const c=await NATIVE.machineCode();if(c)return c;}catch(e){}}
   let c=null;try{c=localStorage.getItem('navro-mc');}catch(e){}if(!c)c=(await idbGet('mc'))||null;
